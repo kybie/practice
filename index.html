@@ -27,17 +27,7 @@
         font-weight: 400;
       }
       :root {
-              .main-logo {
-                background: #FFC907;
-                border-radius: 12px;
-                box-shadow: 0 4px 16px #FFC90755;
-                padding: 18px 32px;
-                display: block;
-                margin: 0 auto 0 auto;
-                object-fit: contain;
-                height: 80px;
-                width: auto;
-              }
+      /* ...existing :root styles... */
         --yellow: #FFC907;   /* Pantone 108 U */
         --navy: #003366;
         --sky: #77A8BB;
@@ -206,8 +196,18 @@
                       animation: cloudMove 60s linear infinite;
                     }
                     .cloud.speed1 { animation-duration: 40s; }
-                        padding: 90px 180px;
-                        height: 380px;
+      /* Blueprint logo style */
+      .blueprint-logo {
+        background: #FFC907;
+        border-radius: 12px;
+        box-shadow: 0 4px 16px #FFC90755;
+        padding: 90px 180px;
+        display: block;
+        margin: 0 auto 0 auto;
+        object-fit: contain;
+        height: 380px;
+        width: auto;
+      }
                     .cloud.speed4 { animation-duration: 85s; }
                     .cloud.speed5 { animation-duration: 100s; }
                     .cloud.speed6 { animation-duration: 115s; }
