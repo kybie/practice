@@ -1,4 +1,4 @@
-      <link href="https://fonts.googleapis.com/css?family=Baloo+2:600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css?family=Baloo+2:600&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
       body, .dashboard, .dashboard-row, .dashboard-btn, .dashboard-lives, .dashboard-water, .dashboard-points, .dashboard-highscore, .dashboard-msg, .cell, .popup-modal, .popup-content, #game-guide, #how-to-play-box, #important-rules-box, ol, ul, li, p, span, div:not(.charity-logo-text):not(.cover h1):not(h1):not(h2):not(h3):not(h4):not(h5):not(h6) {
@@ -6,9 +6,6 @@
       }
       h1, h2, h3, h4, h5, h6, .charity-logo-text, .cover h1 {
         font-family: 'Didot', 'Bodoni MT', 'Georgia', serif !important;
-      }
-        position: relative;
-        transition: color 0.2s;
       }
       .charity-mission-link .mission-default {
         display: inline;
@@ -30,6 +27,17 @@
         font-weight: 400;
       }
       :root {
+              .main-logo {
+                background: #FFC907;
+                border-radius: 12px;
+                box-shadow: 0 4px 16px #FFC90755;
+                padding: 18px 32px;
+                display: block;
+                margin: 0 auto 0 auto;
+                object-fit: contain;
+                height: 80px;
+                width: auto;
+              }
         --yellow: #FFC907;   /* Pantone 108 U */
         --navy: #003366;
         --sky: #77A8BB;
@@ -69,10 +77,92 @@
         font-size: 1em;
         font-family: inherit;
         transition: box-shadow 0.2s, background 0.2s;
+        cursor: pointer;
       }
       .dashboard-btn:hover {
         background: linear-gradient(180deg, var(--peach) 60%, var(--yellow) 100%);
         box-shadow: 0 4px 16px 0 #FED8C1cc, 0 2px 4px 0 #FFF7E1 inset;
+      }
+      .dashboard-btn.submit {
+        background: #2979a8;
+        color: #fff;
+      }
+      .dashboard-btn.reset {
+        background: #e74c3c;
+        color: #fff;
+      }
+      .dashboard-btn.next {
+        background: #27ae60;
+        color: #fff;
+      }
+      .dashboard-btn:active {
+        opacity: 0.85;
+      }
+      .dashboard-lives {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 100%;
+        text-align: center;
+        font-size: 1.3em;
+      }
+      .dashboard-water {
+        font-size: 1.2rem;
+        color: #1a1a2e;
+        font-weight: bold;
+        flex: 2;
+        text-align: right;
+        min-width: 180px;
+      }
+      .dashboard-points {
+        font-size: 1.2rem;
+        color: #1a1a2e;
+        font-weight: bold;
+        flex: 2;
+        text-align: right;
+        min-width: 180px;
+      }
+      .dashboard-highscore {
+        font-size: 1.2rem;
+        color: #1a1a2e;
+        font-weight: bold;
+        flex: 2;
+        text-align: right;
+        min-width: 180px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+      .dashboard-msg {
+        width: 100%;
+        text-align: center;
+        margin-top: 18px;
+        font-size: 1.2rem;
+        color: #27ae60;
+        font-weight: bold;
+        min-height: 1.5em;
+      }
+      .dashboard-btn-group {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 12px;
+        justify-content: center;
+        align-items: center;
+        width: 100%;
+      }
+      .mission-default, .mission-hover {
+        font-size: 1em;
+      }
+      .charity-mission-link {
+        font-size: 1em;
+        padding: 6px 8px;
+        border-radius: 10px;
+        box-shadow: 0 2px 8px #b0c4de22;
+      }
+      img[alt="charity: water logo"] {
+        height: 32px !important;
+        margin-bottom: 8px !important;
       }
     </style>
 <!DOCTYPE html>
@@ -116,8 +206,8 @@
                       animation: cloudMove 60s linear infinite;
                     }
                     .cloud.speed1 { animation-duration: 40s; }
-                    .cloud.speed2 { animation-duration: 55s; }
-                    .cloud.speed3 { animation-duration: 70s; }
+                        padding: 90px 180px;
+                        height: 380px;
                     .cloud.speed4 { animation-duration: 85s; }
                     .cloud.speed5 { animation-duration: 100s; }
                     .cloud.speed6 { animation-duration: 115s; }
@@ -159,6 +249,125 @@
       min-height: 100vh;
       position: relative;
       overflow-x: hidden;
+      /* Responsive font scaling */
+      font-size: 16px;
+
+    @media (max-width: 600px) {
+      body {
+        font-size: 15px;
+      }
+      .dashboard {
+        width: 90vw !important;
+        max-width: 90vw !important;
+        padding: 4px 1vw 4px 1vw !important;
+        border-radius: 8px !important;
+        margin: 4px auto 0 auto !important;
+        box-shadow: 0 1px 4px 0 #b0c4de33 !important;
+      }
+      .dashboard-row {
+        flex-direction: column;
+        gap: 8px;
+      }
+      .dashboard-btn {
+        font-size: 1em;
+        padding: 10px 12px;
+        margin: 6px 0;
+      }
+      .dashboard-level, .dashboard-points, .dashboard-highscore {
+        padding: 8px 12px;
+        font-size: 1em;
+        margin: 6px 0;
+      }
+      #main-menu {
+        padding: 32px 0;
+        font-size: 1.15rem;
+      }
+      #how-to-play-box, #important-rules-box {
+        padding: 12px 8px 10px 8px;
+        font-size: 1em;
+        border-radius: 12px;
+        box-shadow: 0 2px 8px #b0c4de22;
+      }
+      .grid {
+        grid-template-columns: repeat(8, minmax(24px, 1fr));
+        grid-template-rows: repeat(8, minmax(24px, 1fr));
+        gap: 2px;
+        width: 98vw;
+        padding: 8px;
+        margin: 12px auto;
+      }
+      .cell {
+        width: 24px;
+        height: 24px;
+        font-size: 1em;
+      }
+      .background-sky, .grass, .floor, .grass-middle {
+        width: 100vw;
+        min-width: 0;
+        left: 0;
+      }
+      .sun {
+        width: 60px;
+        height: 60px;
+        top: 20px;
+        right: 20px;
+      }
+      .cloud {
+        width: 40px !important;
+        height: 24px !important;
+      }
+      .popup-modal {
+        min-width: 90vw;
+        padding: 18px 8px 14px 8px;
+        border-radius: 12px;
+        font-size: 1em;
+      }
+      .popup-content {
+        font-size: 1em;
+      }
+      .charity-logo-text {
+        font-size: 1.2rem;
+      }
+      h1 {
+        font-size: 1.5rem !important;
+      }
+      #start-game-btn {
+        font-size: 1.1rem;
+        padding: 10px 24px;
+        border-radius: 8px;
+      }
+      #resume-game-btn {
+        font-size: 1em;
+        padding: 8px 18px;
+        border-radius: 8px;
+      }
+      .dashboard-btns {
+        justify-content: center;
+        align-items: center;
+        margin-top: 18px;
+      }
+      .dashboard-btn-group {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 12px;
+        justify-content: center;
+        align-items: center;
+        width: 100%;
+      .mission-default, .mission-hover {
+        font-size: 1em;
+      }
+      .charity-mission-link {
+        font-size: 1em;
+        padding: 6px 8px;
+        border-radius: 10px;
+        box-shadow: 0 2px 8px #b0c4de22;
+      }
+      img[alt="charity: water logo"] {
+        height: 32px !important;
+        margin-bottom: 8px !important;
+      }
+    }
     }
     .background-sky {
       position: fixed;
@@ -243,9 +452,13 @@
 <body>
   <div id="main-menu" style="display:flex;flex-direction:column;align-items:center;justify-content:center;position:fixed;top:0;left:0;width:100vw;height:100vh;background:rgba(255,255,255,0.95);z-index:2000;">
     <div style="display:flex;align-items:center;justify-content:center;margin-bottom:18px;">
-      <img src="logo.png" alt="charity: water logo" style="height:80px;width:auto;display:block;margin:0 auto 0 auto;box-shadow:0 2px 12px #FFC90755;object-fit:contain;" />
+      <!-- <img src="logo.png" alt="charity: water logo" class="blueprint-logo" /> -->
     </div>
-    <h1 style="font-size:2.5rem;color:#1A1A1A;margin-bottom:24px;">Water Path Game</h1>
+    <h1 style="font-size:3.5rem;color:#1A1A1A;margin-bottom:28px;">Water Path Game</h1>
+          <div style="text-align:center;font-size:1.25rem;color:#2979a8;font-weight:500;margin-bottom:18px;">Created by Kylie</div>
+        <div style="display:flex;align-items:center;justify-content:center;margin-bottom:18px;">
+          <img src="logo.png" alt="charity: water logo" style="height:36px;background:#FFC907;border-radius:8px;box-shadow:0 2px 8px #FFC90755;padding:6px 12px;display:inline-block;object-fit:contain;" />
+        </div>
     <div style="display:flex;flex-direction:column;gap:18px;margin-bottom:24px;max-width:700px;">
       <div id="how-to-play-box" style="background:#fffbe6;border-radius:16px;padding:22px 36px 18px 36px;box-shadow:0 2px 12px #b0c4de33;font-size:1.13rem;color:#1A1A1A;text-align:left;">
         <div style="font-size:1.25em;font-weight:bold;margin-bottom:10px;text-align:center;color:#1A1A1A;">How to Play</div>
@@ -266,7 +479,7 @@
             <span>Avoid <b>obstacles</b> (highlighted cells)</span>
           </div>
           <div style="display:flex;align-items:center;margin-bottom:10px;gap:10px;">
-            <span style="font-size:1.3em;">❤️❤️❤️</span>
+            <span style="font-size:1.3em;">❤️</span>
             <span>You have <b>3 lives</b>. Resetting costs 1 life</span>
           </div>
           <div style="display:flex;align-items:center;margin-bottom:10px;gap:10px;">
@@ -298,12 +511,11 @@
   </div>
 
     <div style="display:flex;align-items:center;gap:10px;justify-content:center;margin:32px 0 32px 0;">
-      <img src="logo.png" alt="charity: water logo" style="height:40px;width:auto;display:inline-block;vertical-align:middle;box-shadow:0 2px 12px #FFC90755;object-fit:contain;" />
+    <!-- <img src="logo.png" alt="charity: water logo" class="blueprint-logo" /> -->
     </div>
   <div class="grid" id="test-grid"></div>
   <a href="https://www.charitywater.org/about" target="_blank" rel="noopener" class="charity-mission-link" style="font-size:1.13rem;color:#003366;text-align:center;margin:9px 0 9px 0;max-width:100vw;min-width:0;margin-left:auto;margin-right:auto;background:#fff;padding:8px 12px;border-radius:16px;box-shadow:0 2px 12px #b0c4de33;position:relative;z-index:10;white-space:nowrap;overflow-x:auto;text-decoration:none;display:block;">
-    <span class="mission-default">charity: water is a nonprofit organization bringing clean and safe water to people around the world.</span>
-    <span class="mission-hover">visit website</span>
+    <img src="logo.png" alt="charity: water logo" style="height:60px;background:#FFC907;border-radius:12px;box-shadow:0 4px 16px #FFC90755;padding:12px 24px;display:block;margin:0 auto;object-fit:contain;" />
   </a>
 
   <div class="dashboard">
@@ -317,13 +529,15 @@
       <div id="high-score" class="dashboard-highscore">Total Points: 0</div>
     </div>
     <div class="dashboard-row dashboard-btns">
-      <button id="submit-btn" class="dashboard-btn submit">Submit Path</button>
-      <button id="reset-btn" class="dashboard-btn reset">Reset Path <span class="lives-hint">(-1 life)</span></button>
-      <button id="next-btn" class="dashboard-btn next" style="display:none;">Next Level</button>
-      <button id="main-menu-btn" class="dashboard-btn" style="background:#fffbe6;color:#2979a8;border:1.5px solid #2979a8;">Main Menu</button>
-      <a href="game-blueprint.html" target="_blank" class="dashboard-btn" style="background:#FFC907;color:#1A1A1A;font-weight:600;display:inline-flex;align-items:center;gap:8px;border:1.5px solid #FFC907;text-decoration:none;padding:10px 22px;">
-        LOGIC <span style="font-size:1em;">💧</span>
-      </a>
+      <div class="dashboard-btn-group">
+        <button id="submit-btn" class="dashboard-btn submit">Submit Path</button>
+        <button id="reset-btn" class="dashboard-btn reset">Reset Path <span class="lives-hint">(-1 life)</span></button>
+        <button id="next-btn" class="dashboard-btn next" style="display:none;">Next Level</button>
+        <button id="main-menu-btn" class="dashboard-btn" style="background:#fffbe6;color:#2979a8;border:1.5px solid #2979a8;">Main Menu</button>
+        <a href="game-blueprint.html" target="_blank" class="dashboard-btn" style="background:#FFC907;color:#1A1A1A;font-weight:600;display:inline-flex;align-items:center;gap:8px;border:1.5px solid #FFC907;text-decoration:none;padding:10px 22px;">
+          LOGIC <span style="font-size:1em;">💧</span>
+        </a>
+      </div>
     </div>
     <div id="popup-overlay" class="popup-overlay" style="display:none;"></div>
     <div id="popup-modal" class="popup-modal" style="display:none;">
@@ -398,15 +612,27 @@
         border-top: 6px solid #7ec850;
       }
       .dashboard-row {
-        width: 100%;
         display: flex;
         flex-direction: row;
-        justify-content: space-evenly;
+        justify-content: center;
         align-items: center;
-        margin-bottom: 18px;
-        gap: 48px;
+        gap: 18px;
+        margin-bottom: 12px;
+        width: 100%;
       }
       .dashboard-lives {
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          width: 100%;
+          text-align: center;
+            .dashboard-lives {
+              justify-content: center;
+              align-items: center;
+              width: 100%;
+              text-align: center;
+              font-size: 1.3em;
+            }
         font-size: 1.7rem;
         color: #2979a8;
         font-weight: bold;
@@ -428,16 +654,16 @@
         gap: 32px;
         margin-bottom: 0;
       }
-      .dashboard-btn {
-        padding: 10px 26px;
-        font-size: 1.1rem;
-        border: none;
-        border-radius: 8px;
-        cursor: pointer;
-        font-family: inherit;
-        font-weight: 600;
-        transition: background 0.2s, color 0.2s, box-shadow 0.2s;
-        box-shadow: 0 2px 8px #b0c4de33;
+      .dashboard-btns {
+        justify-content: center;
+        align-items: center;
+      }
+      .dashboard-btn-group {
+        flex-direction: column;
+        gap: 3px;
+        align-items: center;
+        width: 100%;
+      }
       }
       .dashboard-btn.submit {
         background: #2979a8;
