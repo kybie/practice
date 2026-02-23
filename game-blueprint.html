@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blueprint</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* Blueprint style (copied from blueprint.html) */
+  :root {
+    --yellow: #FFC907;
+    --navy: #003366;
+    --sky: #77A8BB;
+    --cream: #FFF7E1;
+    --black: #1A1A1A;
+    --cream-tint: #FFF7E1;
+    --peach: #FED8C1;
+    --brown: #BF6C46;
+    --gray: #CBCCD1;
+    --bg: var(--cream);
+    --surface: var(--gray);
+    --surface2: var(--cream-tint);
+    --border: var(--navy);
+    --primary: var(--yellow);
+    --secondary: var(--navy);
+    --accent: var(--sky);
+    --danger: var(--brown);
+    --text: var(--black);
+    --text-muted: var(--sky);
+    --text-dim: var(--gray);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Sora', sans-serif;
+    font-size: 14px;
+    line-height: 1.7;
+  }
+  .cover { background: linear-gradient(140deg, var(--cream) 0%, var(--sky) 60%, var(--cream) 100%); border-bottom: 2px solid var(--navy); padding: 56px 48px 44px; }
+  .cover-eye { color: var(--yellow); font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 14px; }
+  .cover h1 { background: linear-gradient(135deg, var(--yellow) 0%, var(--navy) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; font-size: 2.6rem; font-weight: 700; line-height: 1.1; margin-bottom: 10px; }
+  .cover-sub { color: var(--sky); max-width: 560px; font-size: 0.95rem; margin-bottom: 24px; }
+  .pills { display: flex; gap: 10px; flex-wrap: wrap; }
+  .pill { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 5px 13px; font-size: 12px; color: var(--text-muted); }
+  .pill b { color: var(--text); }
+  .page { max-width: 960px; margin: 0 auto; padding: 52px 48px 80px; }
+  .section { margin-bottom: 64px; }
+  .section-title { font-size: 1.25rem; font-weight: 700; color: var(--text); margin-bottom: 28px; padding-bottom: 14px; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 14px; }
+  .section-num { width: 36px; height: 36px; background: var(--gray); color: var(--navy); border: 1px solid rgba(74,158,255,0.3); border-radius: 8px; font-family: 'DM Mono', monospace; font-size: 0.95rem; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .q-prompt { font-family: 'DM Mono', monospace; font-size: 12px; color: var(--text-muted); padding: 10px 16px; border-left: 2px solid #3a4460; margin-bottom: 16px; line-height: 1.6; }
+  .q-prompt em { color: var(--navy); font-style: normal; font-weight: 500; }
+  .answer { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; margin-bottom: 12px; }
+  .answer-head { background: var(--surface2); border-bottom: 1px solid var(--border); padding: 10px 18px; display: flex; align-items: center; gap: 10px; }
+  .answer-icon { font-size: 1rem; }
+  .answer-badge { font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 2px; text-transform: uppercase; color: var(--text-dim); }
+  .answer-title { font-weight: 600; font-size: 0.85rem; color: var(--text); margin-left: auto; }
+  .answer-cols { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0; }
+  .answer-col { padding: 16px 18px; border-right: 1px solid var(--border); }
+  .answer-col:last-child { border-right: none; }
+  .col-head { font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 10px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
+  .col-ui .col-head   { color: #9b59b6; }
+  .col-code .col-head { color: var(--navy); }
+  .col-tech .col-head { color: #27ae60; }
+  .col-text { font-size: 12.5px; color: var(--text-muted); line-height: 1.75; }
+  .col-text strong { color: var(--text); font-weight: 600; }
+  .tag { display: inline-block; font-family: 'DM Mono', monospace; font-size: 10px; padding: 2px 8px; border-radius: 4px; margin: 2px 2px 2px 0; white-space: nowrap; }
+  .tb { background: rgba(74,158,255,0.12); color: var(--navy); border: 1px solid rgba(74,158,255,0.2); }
+  .tg { background: rgba(46,204,113,0.1); color: #27ae60; border: 1px solid rgba(46,204,113,0.2); }
+  .to { background: rgba(243,156,18,0.1); color: #f0c060; border: 1px solid rgba(243,156,18,0.2); }
+  .tp { background: rgba(155,89,182,0.12); color: #c39bd3; border: 1px solid rgba(155,89,182,0.25); }
+  .tr { background: rgba(231,76,60,0.1); color: #f1948a; border: 1px solid rgba(231,76,60,0.2); }
+  code { font-family: 'DM Mono', monospace; font-size: 11px; background: rgba(255,255,255,0.06); padding: 1px 5px; border-radius: 3px; color: var(--navy); }
+  .note { border-radius: 8px; padding: 12px 16px; font-size: 12.5px; margin: 16px 0 0; border: 1px solid; line-height: 1.6; display: flex; gap: 10px; }
+  .note-tip { background: #eafaf1; border-color: rgba(46,204,113,0.3); color: #27ae60; }
+  .note-warn { background: #fff6e3; border-color: rgba(243,156,18,0.3); color: #f0c060; }
+  .q-block { margin-bottom: 32px; }
+  @media (max-width: 720px) {
+    .answer-cols { grid-template-columns: 1fr; }
+    .answer-col { border-right: none; border-bottom: 1px solid var(--border); }
+    .answer-col:last-child { border-bottom: none; }
+    .page { padding: 32px 20px 60px; }
+    .cover { padding: 36px 24px; }
+    .cover h1 { font-size: 2rem; }
+  }
+  .footer { text-align: center; padding: 20px 0 0; font-size: 11px; color: #4a5568; font-family: 'DM Mono', monospace; border-top: 1px solid var(--border); }
+</style>
+</head>
+<body>
+  <div class="cover">
+    <div style="display:flex;align-items:center;justify-content:flex-start;margin-bottom:10px;">
+      <img src="logo.png" alt="charity: water logo" style="height:80px;width:auto;display:block;margin-left:0;box-shadow:0 2px 12px #FFC90755;object-fit:contain;" />
+    </div>
+    <div class="cover-eye">🕹 Game Blueprint</div>
+    <h1>Water Path — Game Logic</h1>
+    <p class="cover-sub">Blueprint for the Water Path game, as implemented in game.html. All core gameplay logic and UI flows are described for design and development.</p>
+    <div class="pills">
+      <div class="pill">🛠 <b>HTML · CSS · JS</b></div>
+      <div class="pill">📱 <b>Desktop (responsive)</b></div>
+      <div class="pill">🎯 <b>Audience: All ages, puzzle fans</b></div>
+    </div>
+  </div>
+<div class="page">
+
+<!-- ══════════════ SECTION 1 ══════════════ -->
+<div class="section">
+  <div class="section-title"><div class="section-num">1</div>Game Start</div>
+  <div class="q-block">
+    <div class="q-prompt">- <em>What happens when the game first loads or starts?</em></div>
+    <div class="answer">
+      <div class="answer-head"><span class="answer-icon">🏠</span><span class="answer-badge">Feature</span><span class="answer-title">Main Menu & State</span></div>
+      <div class="answer-cols">
+        <div class="answer-col col-ui"><div class="col-head">UI Element</div><div class="col-text">A full-screen main menu overlays the game. Shows Water Path title, charity: water logo, How to Play guide, Start Game button, and (if available) Resume Game button with last saved progress. The background has animated clouds, sun, and grass.</div></div>
+        <div class="answer-col col-code"><div class="col-head">What to Code</div><div class="col-text">On <code>DOMContentLoaded</code>, show the main menu. If a saved state exists in <code>localStorage</code>, show Resume Game option. Otherwise, only Start Game is shown. Clicking Start or Resume initializes game state and renders the grid.</div></div>
+        <div class="answer-col col-tech"><div class="col-head">Tech Needed</div><div class="col-text"><span class="tag tb">DOMContentLoaded</span><span class="tag tb">localStorage</span><span class="tag tb">init() logic</span></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="q-block">
+    <div class="q-prompt">- <em>Are any elements placed on the screen? (e.g., items, score, timer)</em></div>
+    <div class="answer">
+      <div class="answer-head"><span class="answer-icon">🗺</span><span class="answer-badge">Feature</span><span class="answer-title">Game Elements</span></div>
+      <div class="answer-cols">
+        <div class="answer-col col-ui"><div class="col-head">UI Element</div><div class="col-text">8x8 grid with cells, well (💧) at top-left, village (🏠) at bottom-right, obstacles (highlighted cells with landscape emoji), dashboard showing lives (💧💧💧), water used, level, points, high score, and action buttons (Submit, Reset, Next Level, Main Menu).</div></div>
+        <div class="answer-col col-code"><div class="col-head">What to Code</div><div class="col-text">On game start, generate the grid, randomly place obstacles (ensuring a valid path exists), and render all dashboard/status elements. Use DOM manipulation to create and update elements.</div></div>
+        <div class="answer-col col-tech"><div class="col-head">Tech Needed</div><div class="col-text"><span class="tag tb">DOM generation</span><span class="tag tb">CSS classes</span><span class="tag tb">JS grid logic</span></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ SECTION 2 ══════════════ -->
+<div class="section">
+  <div class="section-title"><div class="section-num">2</div>Player Actions</div>
+  <div class="q-block">
+    <div class="q-prompt">- <em>What can the player click, tap, move, or do?</em></div>
+    <div class="answer">
+      <div class="answer-head"><span class="answer-icon">🖱</span><span class="answer-badge">Feature</span><span class="answer-title">Player Actions</span></div>
+      <div class="answer-cols">
+        <div class="answer-col col-ui"><div class="col-head">UI Element</div><div class="col-text">Player clicks grid cells to build a path from the well to the village. Can click Reset Path (costs 1 life), Submit Path, Next Level, or Main Menu. Only adjacent cells can be selected, and obstacles cannot be selected.</div></div>
+        <div class="answer-col col-code"><div class="col-head">What to Code</div><div class="col-text">Add click event listeners to grid cells. Track selected path as an array. Prevent selection of obstacles, already selected cells, or non-adjacent cells. Reset and submit buttons have their own event handlers.</div></div>
+        <div class="answer-col col-tech"><div class="col-head">Tech Needed</div><div class="col-text"><span class="tag tb">event listeners</span><span class="tag tb">state management</span><span class="tag tb">array logic</span></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="q-block">
+    <div class="q-prompt">- <em>How does the game respond to those actions?</em></div>
+    <div class="answer">
+      <div class="answer-head"><span class="answer-icon">🔵</span><span class="answer-badge">Feature</span><span class="answer-title">Game Response</span></div>
+      <div class="answer-cols">
+        <div class="answer-col col-ui"><div class="col-head">UI Element</div><div class="col-text">Selected cells highlight blue. Invalid actions (wrong cell, obstacle, non-adjacent) flash the cell red briefly. Resetting clears highlights. Submitting shows a popup with result and feedback.</div></div>
+        <div class="answer-col col-code"><div class="col-head">What to Code</div><div class="col-text">Add/remove CSS classes for .selected and .cell-error. Update dashboard values. Show/hide popups for feedback. Update path array and UI accordingly.</div></div>
+        <div class="answer-col col-tech"><div class="col-head">Tech Needed</div><div class="col-text"><span class="tag tb">DOM update</span><span class="tag tb">CSS animation</span><span class="tag tb">setTimeout</span></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ SECTION 3 ══════════════ -->
+<div class="section">
+  <div class="section-title"><div class="section-num">3</div>Game Logic</div>
+  <div class="q-block">
+    <div class="q-prompt">- <em>What rules or conditions should the game check for?</em></div>
+    <div class="answer">
+      <div class="answer-head"><span class="answer-icon">🔗</span><span class="answer-badge">Feature</span><span class="answer-title">Game Rules</span></div>
+      <div class="answer-cols">
+        <div class="answer-col col-ui"><div class="col-head">UI Element</div><div class="col-text">On submit, the game checks: path starts at well, ends at village, is contiguous (no diagonal or skipped cells), does not cross obstacles, and does not exceed max water (25 steps).</div></div>
+        <div class="answer-col col-code"><div class="col-head">What to Code</div><div class="col-text">Validate path array: first cell is well, last is village, all steps are adjacent, no repeats, no obstacles, and length ≤ maxWater. Show error popup if any rule fails.</div></div>
+        <div class="answer-col col-tech"><div class="col-head">Tech Needed</div><div class="col-text"><span class="tag tb">logic functions</span><span class="tag tb">state checks</span><span class="tag tb">array validation</span></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="q-block">
+    <div class="q-prompt">- <em>What happens when the player succeeds or fails at something?</em></div>
+    <div class="answer">
+      <div class="answer-head"><span class="answer-icon">✅</span><span class="answer-badge">Feature</span><span class="answer-title">Success/Failure</span></div>
+      <div class="answer-cols">
+        <div class="answer-col col-ui"><div class="col-head">UI Element</div><div class="col-text">On success: popup shows "Success!" with water used, points, and a country fact. Next Level button appears. On failure: popup shows error message. If lives reach 0, Game Over modal appears with high score and Continue button.</div></div>
+        <div class="answer-col col-code"><div class="col-head">What to Code</div><div class="col-text">Show/hide popups and modals. Update points, lives, and state. Reset or advance level as needed. On Game Over, reset all state for a new run.</div></div>
+        <div class="answer-col col-tech"><div class="col-head">Tech Needed</div><div class="col-text"><span class="tag tb">DOM overlays</span><span class="tag tb">score update</span><span class="tag tb">state reset</span></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ SECTION 4 ══════════════ -->
+<div class="section">
+  <div class="section-title"><div class="section-num">4</div>Score / Feedback</div>
+  <div class="q-block">
+    <div class="q-prompt">- <em>How is the score updated?</em></div>
+    <div class="answer">
+      <div class="answer-head"><span class="answer-icon">🧮</span><span class="answer-badge">Feature</span><span class="answer-title">Score Update</span></div>
+      <div class="answer-cols">
+        <div class="answer-col col-ui"><div class="col-head">UI Element</div><div class="col-text">Points This Level and Total Points are shown in the dashboard. Points for a level = maxWater - water used. High score is updated after each level.</div></div>
+        <div class="answer-col col-code"><div class="col-head">What to Code</div><div class="col-text">On success, calculate points as <code>maxWater - path.length</code>. Add to totalPoints. Update dashboard and save to localStorage.</div></div>
+        <div class="answer-col col-tech"><div class="col-head">Tech Needed</div><div class="col-text"><span class="tag tb">score variable</span><span class="tag tb">DOM update</span><span class="tag tb">localStorage</span></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="q-block">
+    <div class="q-prompt">- <em>What visual or audio feedback appears based on player actions?</em></div>
+    <div class="answer">
+      <div class="answer-head"><span class="answer-icon">🌊</span><span class="answer-badge">Feature</span><span class="answer-title">Feedback</span></div>
+      <div class="answer-cols">
+        <div class="answer-col col-ui"><div class="col-head">UI Element</div><div class="col-text">Selected cells highlight blue. Invalid actions flash red. Popups and modals provide feedback for success, errors, and game over. (No audio in current implementation.)</div></div>
+        <div class="answer-col col-code"><div class="col-head">What to Code</div><div class="col-text">Add/remove CSS classes for .selected and .cell-error. Show/hide popups and modals. Update dashboard values.</div></div>
+        <div class="answer-col col-tech"><div class="col-head">Tech Needed</div><div class="col-text"><span class="tag tb">CSS animation</span><span class="tag tb">DOM update</span></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ SECTION 5 ══════════════ -->
+<div class="section">
+  <div class="section-title"><div class="section-num">5</div>Win or Lose Conditions</div>
+  <div class="q-block">
+    <div class="q-prompt">- <em>How does the game end?</em></div>
+    <div class="answer">
+      <div class="answer-head"><span class="answer-icon">🎉</span><span class="answer-badge">Feature</span><span class="answer-title">Game End</span></div>
+      <div class="answer-cols">
+        <div class="answer-col col-ui"><div class="col-head">UI Element</div><div class="col-text">Game ends when player loses all lives (Game Over modal) or completes all levels (not capped in current version). Game Over modal shows high score and Continue button to restart.</div></div>
+        <div class="answer-col col-code"><div class="col-head">What to Code</div><div class="col-text">On lives = 0, show Game Over modal. On Continue, reset all state and start from level 1. Save progress to localStorage.</div></div>
+        <div class="answer-col col-tech"><div class="col-head">Tech Needed</div><div class="col-text"><span class="tag tb">DOM overlays</span><span class="tag tb">state reset</span><span class="tag tb">localStorage</span></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="q-block">
+    <div class="q-prompt">- <em>What happens when the game ends (e.g., show a message, reset option)?</em></div>
+    <div class="answer">
+      <div class="answer-head"><span class="answer-icon">📤</span><span class="answer-badge">Feature</span><span class="answer-title">End Actions</span></div>
+      <div class="answer-cols">
+        <div class="answer-col col-ui"><div class="col-head">UI Element</div><div class="col-text">Game Over modal shows high score and Continue button. No share/leaderboard/donate in current version. Main Menu button is always available to return to menu and save progress.</div></div>
+        <div class="answer-col col-code"><div class="col-head">What to Code</div><div class="col-text">On Continue, reset state and start new game. On Main Menu, save state and show menu overlay.</div></div>
+        <div class="answer-col col-tech"><div class="col-head">Tech Needed</div><div class="col-text"><span class="tag tb">DOM update</span><span class="tag tb">localStorage</span></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ SECTION 6 ══════════════ -->
+<div class="section">
+  <div class="section-title"><div class="section-num">6</div>Reset / Replay</div>
+  <div class="q-block">
+    <div class="q-prompt">- <em>Can the player restart the game? What happens on reset?</em></div>
+    <div class="answer">
+      <div class="answer-head"><span class="answer-icon">🔁</span><span class="answer-badge">Feature</span><span class="answer-title">Reset/Replay</span></div>
+      <div class="answer-cols">
+        <div class="answer-col col-ui"><div class="col-head">UI Element</div><div class="col-text">Reset Path button clears the current path and costs 1 life. If lives reach 0, Game Over modal appears. Continue button restarts from level 1. Main Menu button always available.</div></div>
+        <div class="answer-col col-code"><div class="col-head">What to Code</div><div class="col-text">On Reset, clear path and decrement lives. On Continue, reset all state. On Main Menu, save state and show menu overlay.</div></div>
+        <div class="answer-col col-tech"><div class="col-head">Tech Needed</div><div class="col-text"><span class="tag tb">state reset</span><span class="tag tb">DOM update</span><span class="tag tb">localStorage</span></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div>
+<div class="footer">Water Path · GAME LOGIC BLUEPRINT · FEB 2026</div>
+</body>
+</html>
