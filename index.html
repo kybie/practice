@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<!-- Water Path — charity: water branded game -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Water Path — charity: water</title>
+  <link rel="icon" href="logo.png">
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;700&family=Didot&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Sora', sans-serif; background: linear-gradient(180deg, #eaf6ff 0%, #fff 100%); margin: 0; color: #2d3a4a; }
+    .header { display: flex; align-items: center; justify-content: space-between; padding: 24px 40px 0; }
+    .logo { height: 60px; }
+    .title { font-family: 'Didot', serif; font-size: 2.2rem; font-weight: 700; color: #FFC907; letter-spacing: 2px; }
+    .dashboard { display: flex; gap: 24px; align-items: center; margin: 24px 40px 0; font-size: 1.1rem; }
+    .dashboard span { background: #f7fafc; border-radius: 8px; padding: 8px 16px; color: #2d3a4a; font-weight: 600; }
+    .game-container { max-width: 900px; margin: 40px auto; background: #fff; border-radius: 18px; box-shadow: 0 4px 32px #FFC90733; padding: 36px 32px; }
+    .grid { display: grid; grid-template-columns: repeat(8, 48px); grid-template-rows: repeat(8, 48px); gap: 6px; justify-content: center; }
+    .cell { width: 48px; height: 48px; background: #eaf6ff; border-radius: 8px; box-shadow: 0 1px 4px #FFC90722; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; cursor: pointer; transition: background 0.2s, box-shadow 0.2s; }
+    .cell.selected { background: #FFC907; color: #fff; box-shadow: 0 2px 8px #FFC90755; }
+    .cell.obstacle { background: #b7e4c7; color: #2d3a4a; cursor: not-allowed; }
+    .cell-error { background: #f1948a !important; color: #fff !important; }
+    .footer { text-align: center; padding: 32px 0 0; font-size: 13px; color: #4a5568; font-family: 'DM Mono', monospace; }
+    .menu-overlay, .popup, .modal { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(255,255,255,0.95); z-index: 1000; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+    .menu { background: #fff; border-radius: 18px; box-shadow: 0 4px 32px #FFC90733; padding: 40px 32px; text-align: center; }
+    .menu h1 { font-family: 'Didot', serif; font-size: 2.4rem; color: #FFC907; margin-bottom: 18px; }
+    .menu img { height: 80px; margin-bottom: 18px; }
+    .menu .btn { margin: 12px 0; }
+    .btn { background: #FFC907; color: #2d3a4a; border: none; border-radius: 8px; padding: 12px 32px; font-size: 1.1rem; font-family: 'Sora', sans-serif; font-weight: 700; cursor: pointer; transition: background 0.2s; }
+    .btn:hover { background: #ffd700; }
+    .how-to { font-size: 1rem; color: #2d3a4a; margin-bottom: 18px; }
+    .popup, .modal { background: rgba(255,255,255,0.98); }
+    .popup-content, .modal-content { background: #fff; border-radius: 18px; box-shadow: 0 4px 32px #FFC90733; padding: 36px 32px; text-align: center; }
+    .popup-content h2, .modal-content h2 { color: #FFC907; font-family: 'Didot', serif; font-size: 2rem; margin-bottom: 18px; }
+    .popup-content .btn, .modal-content .btn { margin-top: 18px; }
+    @media (max-width: 900px) {
+      .game-container { padding: 24px 8px; }
+      .header, .dashboard { padding: 12px 8px 0; }
+      .grid { grid-template-columns: repeat(8, 32px); grid-template-rows: repeat(8, 32px); }
+      .cell { width: 32px; height: 32px; font-size: 1rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <img src="logo.png" alt="charity: water logo" class="logo" />
+    <span class="title">Water Path</span>
+  </div>
+  <div class="dashboard" id="dashboard">
+    <span id="lives">💧💧💧</span>
+    <span id="water">Water Used: 0</span>
+    <span id="level">Level: 1</span>
+    <span id="points">Points: 0</span>
+    <span id="highscore">High Score: 0</span>
+  </div>
+  <div class="game-container">
+    <div class="grid" id="grid"></div>
+    <div style="margin-top:24px;display:flex;gap:16px;justify-content:center;">
+      <button class="btn" id="submitBtn">Submit Path</button>
+      <button class="btn" id="resetBtn">Reset Path</button>
+      <button class="btn" id="nextBtn" style="display:none;">Next Level</button>
+      <button class="btn" id="menuBtn">Main Menu</button>
+    </div>
+  </div>
+  <div class="footer">Water Path · charity: water · FEB 2026</div>
+  <div class="menu-overlay" id="menuOverlay" style="display:none;">
+    <div class="menu">
+      <img src="logo.png" alt="charity: water logo" />
+      <h1>Water Path</h1>
+      <div class="how-to">
+        Build a path from the well (💧) to the village (🏠) by clicking cells.<br>
+        Avoid obstacles and use as little water as possible.<br>
+        Reset costs a life. Submit to check your path!
+      </div>
+      <button class="btn" id="startBtn">Start Game</button>
+      <button class="btn" id="resumeBtn" style="display:none;">Resume Game</button>
+    </div>
+  </div>
+  <div class="popup" id="popup" style="display:none;">
+    <div class="popup-content">
+      <h2 id="popupTitle">Success!</h2>
+      <div id="popupMsg">You used 0 water. Points: 0</div>
+      <button class="btn" id="popupBtn">Next Level</button>
+    </div>
+  </div>
+  <div class="modal" id="modal" style="display:none;">
+    <div class="modal-content">
+      <h2>Game Over</h2>
+      <div id="modalMsg">High Score: 0</div>
+      <button class="btn" id="modalBtn">Continue</button>
+    </div>
+  </div>
+  <script>
+    // Game state
+    let grid = [];
+    let path = [];
+    let obstacles = [];
+    let well = { x: 0, y: 0 };
+    let village = { x: 7, y: 7 };
+    let lives = 3;
+    let maxWater = 25;
+    let waterUsed = 0;
+    let level = 1;
+    let points = 0;
+    let highScore = 0;
+    let gameStarted = false;
+    // Utility
+    function cellId(x, y) { return `cell-${x}-${y}`; }
+    function isAdjacent(a, b) { return Math.abs(a.x - b.x) + Math.abs(a.y - b.y) === 1; }
+    function isObstacle(x, y) { return obstacles.some(o => o.x === x && o.y === y); }
+    function isSelected(x, y) { return path.some(p => p.x === x && p.y === y); }
+    function saveState() {
+      localStorage.setItem('waterPathState', JSON.stringify({
+        lives, waterUsed, level, points, highScore, path, obstacles, gameStarted
+      }));
+    }
+    function loadState() {
+      const s = localStorage.getItem('waterPathState');
+      if (!s) return false;
+      const st = JSON.parse(s);
+      lives = st.lives;
+      waterUsed = st.waterUsed;
+      level = st.level;
+      points = st.points;
+      highScore = st.highScore;
+      path = st.path || [];
+      obstacles = st.obstacles || [];
+      gameStarted = st.gameStarted || false;
+      return true;
+    }
+    function resetState() {
+      lives = 3;
+      waterUsed = 0;
+      level = 1;
+      points = 0;
+      path = [];
+      obstacles = [];
+      gameStarted = false;
+    }
+    // Grid generation
+    function generateObstacles() {
+      obstacles = [];
+      let count = 10 + level * 2;
+      while (obstacles.length < count) {
+        let x = Math.floor(Math.random() * 8);
+        let y = Math.floor(Math.random() * 8);
+        if ((x === well.x && y === well.y) || (x === village.x && y === village.y) || isObstacle(x, y)) continue;
+        obstacles.push({ x, y });
+      }
+    }
+    function renderGrid() {
+      const gridDiv = document.getElementById('grid');
+      gridDiv.innerHTML = '';
+      for (let y = 0; y < 8; y++) {
+        for (let x = 0; x < 8; x++) {
+          const cell = document.createElement('div');
+          cell.className = 'cell';
+          cell.id = cellId(x, y);
+          if (x === well.x && y === well.y) cell.textContent = '💧';
+          else if (x === village.x && y === village.y) cell.textContent = '🏠';
+          else if (isObstacle(x, y)) {
+            cell.classList.add('obstacle');
+            cell.textContent = ['🌳','⛰','🌾','🌵','🌲'][Math.floor(Math.random()*5)];
+          }
+          cell.addEventListener('click', () => onCellClick(x, y));
+          gridDiv.appendChild(cell);
+        }
+      }
+      path.forEach(p => {
+        const c = document.getElementById(cellId(p.x, p.y));
+        if (c) c.classList.add('selected');
+      });
+    }
+    // Dashboard
+    function updateDashboard() {
+      document.getElementById('lives').textContent = '💧'.repeat(lives);
+      document.getElementById('water').textContent = `Water Used: ${path.length}`;
+      document.getElementById('level').textContent = `Level: ${level}`;
+      document.getElementById('points').textContent = `Points: ${points}`;
+      document.getElementById('highscore').textContent = `High Score: ${highScore}`;
+    }
+    // Cell click
+    function onCellClick(x, y) {
+      if (!gameStarted) return;
+      if (isObstacle(x, y) || isSelected(x, y)) {
+        flashCellError(x, y);
+        return;
+      }
+      if (path.length === 0) {
+        if (x !== well.x || y !== well.y) { flashCellError(x, y); return; }
+        path.push({ x, y });
+      } else {
+        const last = path[path.length - 1];
+        if (!isAdjacent(last, { x, y })) { flashCellError(x, y); return; }
+        path.push({ x, y });
+      }
+      renderGrid();
+      updateDashboard();
+    }
+    function flashCellError(x, y) {
+      const c = document.getElementById(cellId(x, y));
+      if (!c) return;
+      c.classList.add('cell-error');
+      setTimeout(() => c.classList.remove('cell-error'), 400);
+    }
+    // Submit
+    function validatePath() {
+      if (path.length < 2) return 'Path too short.';
+      if (path[0].x !== well.x || path[0].y !== well.y) return 'Path must start at well.';
+      if (path[path.length - 1].x !== village.x || path[path.length - 1].y !== village.y) return 'Path must end at village.';
+      for (let i = 1; i < path.length; i++) {
+        if (!isAdjacent(path[i - 1], path[i])) return 'Path must be contiguous.';
+        if (isObstacle(path[i].x, path[i].y)) return 'Path crosses obstacle.';
+        for (let j = 0; j < i; j++) if (path[i].x === path[j].x && path[i].y === path[j].y) return 'No repeated cells.';
+      }
+      if (path.length > maxWater) return 'Too much water used.';
+      return null;
+    }
+    function onSubmit() {
+      if (!gameStarted) return;
+      const err = validatePath();
+      if (err) {
+        showPopup('Error', err, false);
+        return;
+      }
+      waterUsed = path.length;
+      const pts = maxWater - waterUsed;
+      points += pts;
+      if (points > highScore) highScore = points;
+      showPopup('Success!', `You used ${waterUsed} water. Points: ${pts}`, true);
+      saveState();
+      document.getElementById('nextBtn').style.display = '';
+    }
+    // Reset
+    function onReset() {
+      if (!gameStarted) return;
+      path = [];
+      lives--;
+      if (lives <= 0) {
+        showModal();
+        resetState();
+        saveState();
+        renderGrid();
+        updateDashboard();
+        return;
+      }
+      renderGrid();
+      updateDashboard();
+      saveState();
+    }
+    // Next Level
+    function onNextLevel() {
+      level++;
+      path = [];
+      generateObstacles();
+      renderGrid();
+      updateDashboard();
+      document.getElementById('nextBtn').style.display = 'none';
+      saveState();
+    }
+    // Main Menu
+    function showMenu() {
+      document.getElementById('menuOverlay').style.display = '';
+      document.getElementById('resumeBtn').style.display = loadState() ? '' : 'none';
+    }
+    function hideMenu() {
+      document.getElementById('menuOverlay').style.display = 'none';
+    }
+    function onStartGame() {
+      resetState();
+      generateObstacles();
+      gameStarted = true;
+      hideMenu();
+      renderGrid();
+      updateDashboard();
+      saveState();
+      document.getElementById('nextBtn').style.display = 'none';
+    }
+    function onResumeGame() {
+      loadState();
+      gameStarted = true;
+      hideMenu();
+      renderGrid();
+      updateDashboard();
+      document.getElementById('nextBtn').style.display = 'none';
+    }
+    // Popup
+    function showPopup(title, msg, success) {
+      document.getElementById('popupTitle').textContent = title;
+      document.getElementById('popupMsg').textContent = msg;
+      document.getElementById('popup').style.display = '';
+      document.getElementById('popupBtn').textContent = success ? 'Next Level' : 'Close';
+      document.getElementById('popupBtn').onclick = () => {
+        document.getElementById('popup').style.display = 'none';
+        if (success) onNextLevel();
+      };
+    }
+    // Modal
+    function showModal() {
+      document.getElementById('modalMsg').textContent = `High Score: ${highScore}`;
+      document.getElementById('modal').style.display = '';
+      document.getElementById('modalBtn').onclick = () => {
+        document.getElementById('modal').style.display = 'none';
+        showMenu();
+      };
+    }
+    // Event listeners
+    document.getElementById('submitBtn').onclick = onSubmit;
+    document.getElementById('resetBtn').onclick = onReset;
+    document.getElementById('nextBtn').onclick = onNextLevel;
+    document.getElementById('menuBtn').onclick = showMenu;
+    document.getElementById('startBtn').onclick = onStartGame;
+    document.getElementById('resumeBtn').onclick = onResumeGame;
+    // On load
+    document.addEventListener('DOMContentLoaded', () => {
+      showMenu();
+      renderGrid();
+      updateDashboard();
+    });
+  </script>
+</body>
+</html>
