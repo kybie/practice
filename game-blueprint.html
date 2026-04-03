@@ -62,7 +62,7 @@
   .col-ui .col-head   { color: #9b59b6; }
   .col-code .col-head { color: var(--navy); }
   .col-tech .col-head { color: #27ae60; }
-  .col-text { font-size: 12.5px; color: var(--text-muted); line-height: 1.75; }
+  .col-text { font-size: 12.5px; color: #1a1a2e; line-height: 1.75; }
   .col-text strong { color: var(--text); font-weight: 600; }
   .tag { display: inline-block; font-family: 'DM Mono', monospace; font-size: 10px; padding: 2px 8px; border-radius: 4px; margin: 2px 2px 2px 0; white-space: nowrap; }
   .tb { background: rgba(74,158,255,0.12); color: var(--navy); border: 1px solid rgba(74,158,255,0.2); }
@@ -110,9 +110,9 @@
     <div class="answer">
       <div class="answer-head"><span class="answer-icon">🏠</span><span class="answer-badge">Feature</span><span class="answer-title">Main Menu & State</span></div>
       <div class="answer-cols">
-        <div class="answer-col col-ui"><div class="col-head">UI Element</div><div class="col-text">A full-screen main menu overlays the game. Shows Water Path title, charity: water logo, How to Play guide, Start Game button, and (if available) Resume Game button with last saved progress. The background has animated clouds, sun, and grass.</div></div>
-        <div class="answer-col col-code"><div class="col-head">What to Code</div><div class="col-text">On <code>DOMContentLoaded</code>, show the main menu. If a saved state exists in <code>localStorage</code>, show Resume Game option. Otherwise, only Start Game is shown. Clicking Start or Resume initializes game state and renders the grid.</div></div>
-        <div class="answer-col col-tech"><div class="col-head">Tech Needed</div><div class="col-text"><span class="tag tb">DOMContentLoaded</span><span class="tag tb">localStorage</span><span class="tag tb">init() logic</span></div></div>
+        <div class="answer-col col-ui"><div class="col-head">UI Element</div><div class="col-text">A full-screen main menu appears with charity: water branding: a navy→teal hero banner with the logo, mission tagline ("696 million people lack basic access to clean water"), and a "Visit charitywater.org" CTA button. Below are How to Play and Important Rules boxes, a Start Game button, and a Resume Game button (shown only if saved progress exists). Animated clouds and a sun render in the background — no timer.</div></div>
+        <div class="answer-col col-code"><div class="col-head">What to Code</div><div class="col-text">On <code>DOMContentLoaded</code>, call <code>showMainMenu()</code>. If a saved state exists in <code>localStorage</code>, show Resume Game option. On Start: <code>clearGameState()</code> wipes localStorage, <code>resetGame()</code> initializes level 1 fresh. On Resume: <code>loadGameState()</code> restores grid, lives, level, points from localStorage and the grid renders at the saved level.</div></div>
+        <div class="answer-col col-tech"><div class="col-head">Tech Needed</div><div class="col-text"><span class="tag tb">DOMContentLoaded</span><span class="tag tb">localStorage</span><span class="tag tb">showMainMenu()</span><span class="tag tb">resetGame()</span></div></div>
       </div>
     </div>
   </div>
@@ -121,9 +121,9 @@
     <div class="answer">
       <div class="answer-head"><span class="answer-icon">🗺</span><span class="answer-badge">Feature</span><span class="answer-title">Game Elements</span></div>
       <div class="answer-cols">
-        <div class="answer-col col-ui"><div class="col-head">UI Element</div><div class="col-text">8x8 grid with cells, well (💧) at top-left, village (🏠) at bottom-right, obstacles (highlighted cells with landscape emoji), dashboard showing lives (💧💧💧), water used, level, points, high score, and action buttons (Submit, Reset, Next Level, Main Menu).</div></div>
-        <div class="answer-col col-code"><div class="col-head">What to Code</div><div class="col-text">On game start, generate the grid, randomly place obstacles (ensuring a valid path exists), and render all dashboard/status elements. Use DOM manipulation to create and update elements.</div></div>
-        <div class="answer-col col-tech"><div class="col-head">Tech Needed</div><div class="col-text"><span class="tag tb">DOM generation</span><span class="tag tb">CSS classes</span><span class="tag tb">JS grid logic</span></div></div>
+        <div class="answer-col col-ui"><div class="col-head">UI Element</div><div class="col-text">An 8×8 grid renders centered above the dashboard. The well (💧) is always at top-left [0,0], the village (🏠) at bottom-right [7,7]. Obstacles use country-specific emoji (🦁🐘🌾 for Ethiopia, etc.) and are deterministic per level. Below the grid, the dashboard has: a logo+tagline row, a stats row with lives (💧💧💧) and water used (💧 0/15), a row with level/points/highscore cards, and action buttons (Submit Path, Reset Path, Main Menu, LOGIC). All charity: water elements use teal (#1AADD5) and navy (#003366) brand colors. No timer.</div></div>
+        <div class="answer-col col-code"><div class="col-head">What to Code</div><div class="col-text">On game start, <code>generateGrid()</code> places well, village, and obstacles. Levels 1-10 use fixed <code>levelLayouts[]</code> arrays. Levels 11+ randomize obstacles validated by BFS to ensure solvability. <code>renderGrid()</code> builds DOM cells with <code>role="grid"</code>, <code>role="row"</code>, <code>role="gridcell"</code>, <code>aria-label</code>, and <code>tabindex</code> for accessibility. <code>updateUI()</code> syncs all dashboard stat elements.</div></div>
+        <div class="answer-col col-tech"><div class="col-head">Tech Needed</div><div class="col-text"><span class="tag tb">generateGrid()</span><span class="tag tb">renderGrid()</span><span class="tag tb">updateUI()</span><span class="tag tb">levelLayouts[]</span><span class="tag tb">hasPath() BFS</span><span class="tag tb">role=grid</span></div></div>
       </div>
     </div>
   </div>
@@ -137,9 +137,9 @@
     <div class="answer">
       <div class="answer-head"><span class="answer-icon">🖱</span><span class="answer-badge">Feature</span><span class="answer-title">Player Actions</span></div>
       <div class="answer-cols">
-        <div class="answer-col col-ui"><div class="col-head">UI Element</div><div class="col-text">Player clicks grid cells to build a path from the well to the village. Can click Reset Path (costs 1 life), Submit Path, Next Level, or Main Menu. Only adjacent cells can be selected, and obstacles cannot be selected.</div></div>
-        <div class="answer-col col-code"><div class="col-head">What to Code</div><div class="col-text">Add click event listeners to grid cells. Track selected path as an array. Prevent selection of obstacles, already selected cells, or non-adjacent cells. Reset and submit buttons have their own event handlers.</div></div>
-        <div class="answer-col col-tech"><div class="col-head">Tech Needed</div><div class="col-text"><span class="tag tb">event listeners</span><span class="tag tb">state management</span><span class="tag tb">array logic</span></div></div>
+        <div class="answer-col col-ui"><div class="col-head">UI Element</div><div class="col-text">Player clicks grid cells to build a path from the well to the village. First click must be the well cell [0,0]. Subsequent clicks must be orthogonally adjacent to the last selected cell. Clicking an already-selected cell deselects it and all cells after it. Obstacles cannot be selected. Buttons: Submit Path, Reset Path (costs 1 life), Main Menu. Keyboard: Arrow keys navigate cells, Enter or Space selects/deselects the focused cell. All cells have <code>tabindex</code> for keyboard access.</div></div>
+        <div class="answer-col col-code"><div class="col-head">What to Code</div><div class="col-text">Click events on cells via <code>handleCellClick()</code>. <code>handleGridKeydown()</code> manages arrow-key navigation. Track selected path as an array of <code>{r, c}</code> objects. Prevent selection of obstacles, non-adjacent cells, or wrong start cell. Each dashboard stat has <code>aria-live="polite"</code> for real-time screen reader updates.</div></div>
+        <div class="answer-col col-tech"><div class="col-head">Tech Needed</div><div class="col-text"><span class="tag tb">handleCellClick()</span><span class="tag tb">handleGridKeydown()</span><span class="tag tb">aria-live</span><span class="tag tb">tabindex</span><span class="tag tb">selectedPath[]</span></div></div>
       </div>
     </div>
   </div>
@@ -148,9 +148,9 @@
     <div class="answer">
       <div class="answer-head"><span class="answer-icon">🔵</span><span class="answer-badge">Feature</span><span class="answer-title">Game Response</span></div>
       <div class="answer-cols">
-        <div class="answer-col col-ui"><div class="col-head">UI Element</div><div class="col-text">Selected cells highlight blue. Invalid actions (wrong cell, obstacle, non-adjacent) flash the cell red briefly. Resetting clears highlights. Submitting shows a popup with result and feedback.</div></div>
-        <div class="answer-col col-code"><div class="col-head">What to Code</div><div class="col-text">Add/remove CSS classes for .selected and .cell-error. Update dashboard values. Show/hide popups for feedback. Update path array and UI accordingly.</div></div>
-        <div class="answer-col col-tech"><div class="col-head">Tech Needed</div><div class="col-text"><span class="tag tb">DOM update</span><span class="tag tb">CSS animation</span><span class="tag tb">setTimeout</span></div></div>
+        <div class="answer-col col-ui"><div class="col-head">UI Element</div><div class="col-text">Selected cells highlight in teal (#1AADD5) with a dashed border for color-blind accessibility. Invalid actions (obstacle, non-adjacent, wrong start) flash the cell red briefly via <code>.cell-error</code> CSS class. The dashboard stats (lives, water count, level, points) update live. Submitting validates the path and shows a success popup or error popup. The grid uses <code>role="grid"</code>, <code>role="row"</code>, and <code>role="gridcell"</code> for screen readers.</div></div>
+        <div class="answer-col col-code"><div class="col-head">What to Code</div><div class="col-text">Toggle <code>.selected</code> and <code>.cell-error</code> CSS classes. Call <code>updateUI()</code> after any state change. <code>showPopup()</code> renders feedback modals. <code>renderGrid()</code> updates <code>aria-selected</code> and <code>aria-label</code> on each cell to reflect its state. All interactive elements have <code>:focus-visible</code> teal outline for keyboard users.</div></div>
+        <div class="answer-col col-tech"><div class="col-head">Tech Needed</div><div class="col-text"><span class="tag tb">.selected / .cell-error</span><span class="tag tb">updateUI()</span><span class="tag tb">showPopup()</span><span class="tag tb">aria-selected</span><span class="tag tb">:focus-visible</span></div></div>
       </div>
     </div>
   </div>
@@ -164,9 +164,9 @@
     <div class="answer">
       <div class="answer-head"><span class="answer-icon">🔗</span><span class="answer-badge">Feature</span><span class="answer-title">Game Rules</span></div>
       <div class="answer-cols">
-        <div class="answer-col col-ui"><div class="col-head">UI Element</div><div class="col-text">On submit, the game checks: path starts at well, ends at village, is contiguous (no diagonal or skipped cells), does not cross obstacles, and does not exceed max water (25 steps).</div></div>
-        <div class="answer-col col-code"><div class="col-head">What to Code</div><div class="col-text">Validate path array: first cell is well, last is village, all steps are adjacent, no repeats, no obstacles, and length ≤ maxWater. Show error popup if any rule fails.</div></div>
-        <div class="answer-col col-tech"><div class="col-head">Tech Needed</div><div class="col-text"><span class="tag tb">logic functions</span><span class="tag tb">state checks</span><span class="tag tb">array validation</span></div></div>
+        <div class="answer-col col-ui"><div class="col-head">UI Element</div><div class="col-text">On submit, the game validates: path starts at well [0,0], path ends at village [7,7], all steps are orthogonally adjacent (no diagonals), no cell is repeated, no obstacle cells are in the path, and path length ≤ maxWater (starts at 15, decreases ~1 per level as difficulty rises).</div></div>
+        <div class="answer-col col-code"><div class="col-head">What to Code</div><div class="col-text">Validate path array in <code>submitPath()</code>: first cell is well, last is village, all steps adjacent (<code>dr+dc===1</code>), no repeats via <code>selectedPath.some()</code>, no obstacles via <code>grid[r][c].type</code>, and length ≤ maxWater. Show specific error popup if any rule fails. Obstacle validation is redundant since obstacles can't be clicked, but kept as a safeguard.</div></div>
+        <div class="answer-col col-tech"><div class="col-head">Tech Needed</div><div class="col-text"><span class="tag tb">submitPath()</span><span class="tag tb">hasPath() BFS</span><span class="tag tb">array validation</span><span class="tag tb">showPopup()</span></div></div>
       </div>
     </div>
   </div>
@@ -175,9 +175,9 @@
     <div class="answer">
       <div class="answer-head"><span class="answer-icon">✅</span><span class="answer-badge">Feature</span><span class="answer-title">Success/Failure</span></div>
       <div class="answer-cols">
-        <div class="answer-col col-ui"><div class="col-head">UI Element</div><div class="col-text">On success: popup shows "Success!" with water used, points, and a country fact. Next Level button appears. On failure: popup shows error message. If lives reach 0, Game Over modal appears with high score and Continue button.</div></div>
-        <div class="answer-col col-code"><div class="col-head">What to Code</div><div class="col-text">Show/hide popups and modals. Update points, lives, and state. Reset or advance level as needed. On Game Over, reset all state for a new run.</div></div>
-        <div class="answer-col col-tech"><div class="col-head">Tech Needed</div><div class="col-text"><span class="tag tb">DOM overlays</span><span class="tag tb">score update</span><span class="tag tb">state reset</span></div></div>
+        <div class="answer-col col-ui"><div class="col-head">UI Element</div><div class="col-text">On success: teal success popup shows country flag, water used (e.g. "💧 7 / 15"), points breakdown (+100 base, +waterBonus, +levelBonus), and the country-specific fact. Next Level button appears inside the popup. On failure (bad path): error popup with specific message ("Path must reach the village!", "Not enough water! Used X/Y drops."). If lives reach 0: full Game Over modal with final score, level reached, and a Try Again button.</div></div>
+        <div class="answer-col col-code"><div class="col-head">What to Code</div><div class="col-text">On success: calculate <code>points = 100 + (maxWater-waterUsed)*10 + level*50 - pathObstacles*5</code>. Call <code>showPopup(msg, 'green')</code> with country flag and fact. Set <code>submittedThisAttempt=true</code>, <code>gameActive=false</code>. On failure: <code>showPopup(msg, color)</code> with 'red' or 'orange'. On lives=0: <code>gameOver()</code> shows Game Over modal. On Next Level: <code>nextLevel()</code> increments level, lowers maxWater, raises obstacle count, regenerates grid.</div></div>
+        <div class="answer-col col-tech"><div class="col-head">Tech Needed</div><div class="col-text"><span class="tag tb">submitPath()</span><span class="tag tb">showPopup()</span><span class="tag tb">nextLevel()</span><span class="tag tb">gameOver()</span><span class="tag tb">submittedThisAttempt</span></div></div>
       </div>
     </div>
   </div>
@@ -191,9 +191,9 @@
     <div class="answer">
       <div class="answer-head"><span class="answer-icon">🧮</span><span class="answer-badge">Feature</span><span class="answer-title">Score Update</span></div>
       <div class="answer-cols">
-        <div class="answer-col col-ui"><div class="col-head">UI Element</div><div class="col-text">Points This Level and Total Points are shown in the dashboard. Points for a level = maxWater - water used. High score is updated after each level.</div></div>
-        <div class="answer-col col-code"><div class="col-head">What to Code</div><div class="col-text">On success, calculate points as <code>maxWater - path.length</code>. Add to totalPoints. Update dashboard and save to localStorage.</div></div>
-        <div class="answer-col col-tech"><div class="col-head">Tech Needed</div><div class="col-text"><span class="tag tb">score variable</span><span class="tag tb">DOM update</span><span class="tag tb">localStorage</span></div></div>
+        <div class="answer-col col-ui"><div class="col-head">UI Element</div><div class="col-text">Points per level = <code>100 + (maxWater - waterUsed)*10 + level*50 - obstacleCount*5</code>. Base 100 pts, water bonus (shorter path = more), level bonus (higher level = more), obstacle penalty. Total points accumulates across all levels. High score persists in localStorage. Dashboard shows live: current level, current points, best score. All stat elements have <code>aria-live="polite"</code> so screen readers announce changes immediately.</div></div>
+        <div class="answer-col col-code"><div class="col-head">What to Code</div><div class="col-text">In <code>submitPath()</code>: <code>waterBonus = Math.max(0, (maxWater - waterUsed) * 10)</code>, <code>levelBonus = level * 50</code>, <code>points = 100 + waterBonus + levelBonus - obstacleBonus</code>. Add to <code>totalPoints</code>. If <code>totalPoints > highscore</code> update highscore. Call <code>saveHighscore()</code> and <code>saveGameState()</code>. All dashboard stat divs have <code>aria-live="polite" aria-atomic="true"</code> attributes.</div></div>
+        <div class="answer-col col-tech"><div class="col-head">Tech Needed</div><div class="col-text"><span class="tag tb">submitPath()</span><span class="tag tb">saveHighscore()</span><span class="tag tb">saveGameState()</span><span class="tag tb">aria-live</span><span class="tag tb">localStorage</span></div></div>
       </div>
     </div>
   </div>
@@ -202,9 +202,9 @@
     <div class="answer">
       <div class="answer-head"><span class="answer-icon">🌊</span><span class="answer-badge">Feature</span><span class="answer-title">Feedback</span></div>
       <div class="answer-cols">
-        <div class="answer-col col-ui"><div class="col-head">UI Element</div><div class="col-text">Selected cells highlight blue. Invalid actions flash red. Popups and modals provide feedback for success, errors, and game over. (No audio in current implementation.)</div></div>
-        <div class="answer-col col-code"><div class="col-head">What to Code</div><div class="col-text">Add/remove CSS classes for .selected and .cell-error. Show/hide popups and modals. Update dashboard values.</div></div>
-        <div class="answer-col col-tech"><div class="col-head">Tech Needed</div><div class="col-text"><span class="tag tb">CSS animation</span><span class="tag tb">DOM update</span></div></div>
+        <div class="answer-col col-ui"><div class="col-head">UI Element</div><div class="col-text">Selected cells highlight teal (#1AADD5) with a dashed border (color-blind accessible). Invalid actions flash red for 400ms via CSS animation. Success popup: green-themed modal with charity: water logo, country flag, water used, points breakdown, country fact, and "Donate at charitywater.org" button. Error popup: red/orange tinted with specific message. Game Over modal: navy-themed with final score, level reached, country fact, and donate CTA. No audio in this implementation.</div></div>
+        <div class="answer-col col-code"><div class="col-head">What to Code</div><div class="col-text"><code>.selected</code> class applies teal background + dashed border. <code>.cell-error</code> applies red background for 400ms then removes. <code>showPopup(msg, color)</code> renders modals: 'green' for success, 'red'/'orange' for errors. Popup HTML includes charity: water logo, flag emoji, fact text, and a donate link. Game Over uses <code>role="dialog" aria-modal="true"</code> for accessibility. All animations respect <code>prefers-reduced-motion</code>.</div></div>
+        <div class="answer-col col-tech"><div class="col-head">Tech Needed</div><div class="col-text"><span class="tag tb">.selected / .cell-error</span><span class="tag tb">showPopup()</span><span class="tag tb">role=dialog</span><span class="tag tb">prefers-reduced-motion</span><span class="tag tb">aria-modal</span></div></div>
       </div>
     </div>
   </div>
@@ -218,9 +218,9 @@
     <div class="answer">
       <div class="answer-head"><span class="answer-icon">🎉</span><span class="answer-badge">Feature</span><span class="answer-title">Game End</span></div>
       <div class="answer-cols">
-        <div class="answer-col col-ui"><div class="col-head">UI Element</div><div class="col-text">Game ends when player loses all lives (Game Over modal) or completes all levels (not capped in current version). Game Over modal shows high score and Continue button to restart.</div></div>
-        <div class="answer-col col-code"><div class="col-head">What to Code</div><div class="col-text">On lives = 0, show Game Over modal. On Continue, reset all state and start from level 1. Save progress to localStorage.</div></div>
-        <div class="answer-col col-tech"><div class="col-head">Tech Needed</div><div class="col-text"><span class="tag tb">DOM overlays</span><span class="tag tb">state reset</span><span class="tag tb">localStorage</span></div></div>
+        <div class="answer-col col-ui"><div class="col-head">UI Element</div><div class="col-text">The game has no traditional win state — it progresses infinitely. Levels 1–10 use 10 country themes with deterministic obstacle layouts. Level 11+ use randomized solvable layouts with increasing difficulty. The game ends only when all 3 lives are lost, triggering the Game Over modal with final score, level reached, a country fact, and a donate CTA.</div></div>
+        <div class="answer-col col-code"><div class="col-head">What to Code</div><div class="col-text">Track lives in state. When <code>lives === 0</code> after a Reset, call <code>gameOver()</code>. This shows the Game Over modal and calls <code>clearGameState()</code>. Levels beyond 10 fall back to <code>generateGrid()</code> random obstacle placement validated by BFS to remain solvable.</div></div>
+        <div class="answer-col col-tech"><div class="col-head">Tech Needed</div><div class="col-text"><span class="tag tb">gameOver()</span><span class="tag tb">clearGameState()</span><span class="tag tb">hasPath() BFS</span><span class="tag tb">lives state</span></div></div>
       </div>
     </div>
   </div>
@@ -229,9 +229,9 @@
     <div class="answer">
       <div class="answer-head"><span class="answer-icon">📤</span><span class="answer-badge">Feature</span><span class="answer-title">End Actions</span></div>
       <div class="answer-cols">
-        <div class="answer-col col-ui"><div class="col-head">UI Element</div><div class="col-text">Game Over modal shows high score and Continue button. No share/leaderboard/donate in current version. Main Menu button is always available to return to menu and save progress.</div></div>
-        <div class="answer-col col-code"><div class="col-head">What to Code</div><div class="col-text">On Continue, reset state and start new game. On Main Menu, save state and show menu overlay.</div></div>
-        <div class="answer-col col-tech"><div class="col-head">Tech Needed</div><div class="col-text"><span class="tag tb">DOM update</span><span class="tag tb">localStorage</span></div></div>
+        <div class="answer-col col-ui"><div class="col-head">UI Element</div><div class="col-text">Game Over modal shows: "Game Over" title, final score, level reached, a country fact about global water access, a "Donate at charitywater.org →" button, and a "Try Again" button. The Main Menu button is always accessible during gameplay — it saves progress before returning.</div></div>
+        <div class="answer-col col-code"><div class="col-head">What to Code</div><div class="col-text">On Try Again: <code>clearGameState()</code>, <code>level = 1</code>, <code>totalPoints = 0</code>, <code>lives = 3</code>, <code>showMainMenu()</code>. On Main Menu: <code>saveGameState()</code> then <code>showMainMenu()</code>. Game Over modal uses <code>role="dialog" aria-modal="true"</code> for accessibility.</div></div>
+        <div class="answer-col col-tech"><div class="col-head">Tech Needed</div><div class="col-text"><span class="tag tb">clearGameState()</span><span class="tag tb">showMainMenu()</span><span class="tag tb">saveGameState()</span><span class="tag tb">role=dialog</span><span class="tag tb">renderGrid()</span><span class="tag tb">updateUI()</span></div></div>
       </div>
     </div>
   </div>
@@ -245,9 +245,9 @@
     <div class="answer">
       <div class="answer-head"><span class="answer-icon">🔁</span><span class="answer-badge">Feature</span><span class="answer-title">Reset/Replay</span></div>
       <div class="answer-cols">
-        <div class="answer-col col-ui"><div class="col-head">UI Element</div><div class="col-text">Reset Path button clears the current path and costs 1 life. If lives reach 0, Game Over modal appears. Continue button restarts from level 1. Main Menu button always available.</div></div>
-        <div class="answer-col col-code"><div class="col-head">What to Code</div><div class="col-text">On Reset, clear path and decrement lives. On Continue, reset all state. On Main Menu, save state and show menu overlay.</div></div>
-        <div class="answer-col col-tech"><div class="col-head">Tech Needed</div><div class="col-text"><span class="tag tb">state reset</span><span class="tag tb">DOM update</span><span class="tag tb">localStorage</span></div></div>
+        <div class="answer-col col-ui"><div class="col-head">UI Element</div><div class="col-text">Three reset paths exist: Reset Path clears the drawn path and costs 1 life. Try Again in the Game Over modal resets level/points/lives and returns to main menu. Main Menu saves progress first. DEV TOOLS cheat buttons exist for testing only. Three reset paths exist: Reset Path button clears the drawn path and costs 1 life. Try Again in the Game Over modal resets level/points/lives and returns to main menu. Main Menu saves progress first. A DEV TOOLS row with cheat buttons (+1 Level, -1 Life, +1 Life, Clear Save) exists for testing only.</div></div>
+        <div class="answer-col col-code"><div class="col-head">What to Code</div><div class="col-text">Reset Path: selectedPath=[], lives--, renderGrid(), updateUI(), saveGameState(). Try Again: clearGameState(), level=1, totalPoints=0, lives=3, showMainMenu(). Main Menu: saveGameState() then showMainMenu(). Cheat buttons mutate state directly.</div></div>
+        <div class="answer-col col-tech"><div class="col-head">Tech Needed</div><div class="col-text"><span class="tag tb">resetPath()</span><span class="tag tb">clearGameState()</span><span class="tag tb">saveGameState()</span><span class="tag tb">showMainMenu()</span><span class="tag tb">renderGrid()</span><span class="tag tb">updateUI()</span></div></div>
       </div>
     </div>
   </div>

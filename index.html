@@ -1,1100 +1,197 @@
-<link href="https://fonts.googleapis.com/css?family=Baloo+2:600&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <style>
-      body, .dashboard, .dashboard-row, .dashboard-btn, .dashboard-lives, .dashboard-water, .dashboard-points, .dashboard-highscore, .dashboard-msg, .cell, .popup-modal, .popup-content, #game-guide, #how-to-play-box, #important-rules-box, ol, ul, li, p, span, div:not(.charity-logo-text):not(.cover h1):not(h1):not(h2):not(h3):not(h4):not(h5):not(h6) {
-        font-family: 'Sora', sans-serif !important;
-      }
-      h1, h2, h3, h4, h5, h6, .charity-logo-text, .cover h1 {
-        font-family: 'Didot', 'Bodoni MT', 'Georgia', serif !important;
-      }
-      .charity-mission-link .mission-default {
-        display: inline;
-      }
-      .charity-mission-link .mission-hover {
-        display: none;
-      }
-      .charity-mission-link:hover .mission-default {
-        display: none;
-      }
-      .charity-mission-link:hover .mission-hover {
-        display: inline;
-      }
-      .charity-logo-text {
-        font-family: 'Didot', 'Bodoni MT', 'Georgia', serif;
-        font-size: 2rem;
-        color: #222;
-        letter-spacing: 0.08em;
-        font-weight: 400;
-      }
-      :root {
-      /* ...existing :root styles... */
-        --yellow: #FFC907;   /* Pantone 108 U */
-        --navy: #003366;
-        --sky: #77A8BB;
-        --cream: #FFF7E1;
-        --black: #1A1A1A;
-        --cream-tint: #FFF7E1; /* 50% tint */
-        --peach: #FED8C1;
-        --brown: #BF6C46;
-        --gray: #CBCCD1;
-      }
-      .dashboard-level, .dashboard-points, .dashboard-highscore {
-        background: linear-gradient(180deg, var(--cream) 60%, var(--gray) 100%);
-        border-radius: 12px;
-        box-shadow: 0 4px 16px 0 #1A1A1A22, 0 1px 2px 0 #FFF7E144 inset;
-        border: 1.5px solid var(--navy);
-        padding: 12px 24px;
-        margin: 8px 0;
-        font-size: 1.2em;
-        font-weight: 600;
-        letter-spacing: 0.03em;
-        font-family: inherit;
-        color: var(--navy);
-        transition: box-shadow 0.2s;
-      }
-      .dashboard-level:hover, .dashboard-points:hover, .dashboard-highscore:hover {
-        box-shadow: 0 8px 24px 0 #1A1A1A33, 0 2px 4px 0 #FFF7E155 inset;
-      }
-      .dashboard-btn {
-        background: linear-gradient(180deg, var(--yellow) 60%, var(--peach) 100%);
-        border-radius: 8px;
-        box-shadow: 0 2px 8px 0 #FED8C1aa, 0 1px 2px 0 #FFF7E1 inset;
-        border: 1.5px solid var(--yellow);
-        font-weight: bold;
-        color: var(--navy);
-        padding: 10px 22px;
-        margin: 8px 0;
-        font-size: 1em;
-        font-family: inherit;
-        transition: box-shadow 0.2s, background 0.2s;
-        cursor: pointer;
-      }
-      .dashboard-btn:hover {
-        background: linear-gradient(180deg, var(--peach) 60%, var(--yellow) 100%);
-        box-shadow: 0 4px 16px 0 #FED8C1cc, 0 2px 4px 0 #FFF7E1 inset;
-      }
-      .dashboard-btn.submit {
-        background: #2979a8;
-        color: #fff;
-      }
-      .dashboard-btn.reset {
-        background: #e74c3c;
-        color: #fff;
-      }
-      .dashboard-btn.next {
-        background: #27ae60;
-        color: #fff;
-      }
-      .dashboard-btn:active {
-        opacity: 0.85;
-      }
-      .dashboard-lives {
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        width: 100%;
-        text-align: center;
-        font-size: 1.3em;
-      }
-      .dashboard-water {
-        font-size: 1.2rem;
-        color: #1a1a2e;
-        font-weight: bold;
-        flex: 2;
-        text-align: right;
-        min-width: 180px;
-      }
-      .dashboard-points {
-        font-size: 1.2rem;
-        color: #1a1a2e;
-        font-weight: bold;
-        flex: 2;
-        text-align: right;
-        min-width: 180px;
-      }
-      .dashboard-highscore {
-        font-size: 1.2rem;
-        color: #1a1a2e;
-        font-weight: bold;
-        flex: 2;
-        text-align: right;
-        min-width: 180px;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-      }
-      .dashboard-msg {
-        width: 100%;
-        text-align: center;
-        margin-top: 18px;
-        font-size: 1.2rem;
-        color: #27ae60;
-        font-weight: bold;
-        min-height: 1.5em;
-      }
-      .dashboard-btn-group {
-        display: flex;
-        flex-direction: row;
-        flex-wrap: wrap;
-        gap: 12px;
-        justify-content: center;
-        align-items: center;
-        width: 100%;
-      }
-      .mission-default, .mission-hover {
-        font-size: 1em;
-      }
-      .charity-mission-link {
-        font-size: 1em;
-        padding: 6px 8px;
-        border-radius: 10px;
-        box-shadow: 0 2px 8px #b0c4de22;
-      }
-      img[alt="charity: water logo"] {
-        height: 32px !important;
-        margin-bottom: 8px !important;
-      }
-    </style>
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Water Path</title>
-  <style>
-                        .grass-blades {
-                          position: absolute;
-                          left: 0;
-                          top: calc(100vh - 110px);
-                          width: 100vw;
-                          height: 90px;
-                          pointer-events: none;
-                          z-index: 3;
-                        }
-                        .blade {
-                          position: absolute;
-                          bottom: 0;
-                          width: 8px;
-                          height: 40px;
-                          background: linear-gradient(to top, #27ae60 60%, #7ec850 100%);
-                          border-radius: 4px 4px 12px 12px;
-                          opacity: 0.8;
-                          transform: rotate(-8deg);
-                        }
-                        .blade.b2 { left: 10vw; height: 32px; transform: rotate(6deg); }
-                        .blade.b3 { left: 22vw; height: 38px; transform: rotate(-12deg); }
-                        .blade.b4 { left: 35vw; height: 28px; transform: rotate(10deg); }
-                        .blade.b5 { left: 48vw; height: 36px; transform: rotate(-6deg); }
-                        .blade.b6 { left: 60vw; height: 40px; transform: rotate(8deg); }
-                        .blade.b7 { left: 72vw; height: 30px; transform: rotate(-10deg); }
-                        .blade.b8 { left: 85vw; height: 34px; transform: rotate(12deg); }
-                    @keyframes cloudMove {
-                      0% { transform: translateX(0); }
-                      100% { transform: translateX(100vw); }
-                    }
-                    .cloud {
-                      animation: cloudMove 60s linear infinite;
-                    }
-                    .cloud.speed1 { animation-duration: 40s; }
-      /* Blueprint logo style */
-      .blueprint-logo {
-        background: #FFC907;
-        border-radius: 12px;
-        box-shadow: 0 4px 16px #FFC90755;
-        padding: 90px 180px;
-        display: block;
-        margin: 0 auto 0 auto;
-        object-fit: contain;
-        height: 380px;
-        width: auto;
-      }
-                    .cloud.speed4 { animation-duration: 85s; }
-                    .cloud.speed5 { animation-duration: 100s; }
-                    .cloud.speed6 { animation-duration: 115s; }
-                .cloud {
-                  position: absolute;
-                  background: #fff;
-                  border-radius: 50%;
-                  box-shadow: 40px 0px 0px 0px #fff, 80px 10px 0px 0px #fff, 20px 20px 0px 0px #fff;
-                  width: 60px;
-                  height: 36px;
-                  opacity: 0.5;
-                  z-index: 1;
-                }
-            .cloud {
-              position: absolute;
-              background: #fff;
-              border-radius: 50%;
-              box-shadow: 40px 0px 0px 0px #fff, 80px 10px 0px 0px #fff, 20px 20px 0px 0px #fff;
-              width: 60px;
-              height: 36px;
-              opacity: 0.85;
-              z-index: 1;
-            }
-        .floor {
-          position: absolute;
-          left: 0;
-          width: 100vw;
-          height: calc(100vh - 45vh);
-          background: linear-gradient(to top, #8d5524 80%, #c68642 100%);
-          z-index: 2;
-          border-top-left-radius: 40px 20px;
-          border-top-right-radius: 40px 20px;
-          top: 45vh;
-        }
-    body {
-      background: linear-gradient(to top, #7ec850 0%, #a8e063 40%, #87ceeb 80%, #fff 100%);
-      font-family: 'Didot', 'Bodoni MT', 'Georgia', serif;
-      color: #1a1a2e;
-      min-height: 100vh;
-      position: relative;
-      overflow-x: hidden;
-      /* Responsive font scaling */
-      font-size: 16px;
-
-    @media (max-width: 600px) {
-      body {
-        font-size: 15px;
-      }
-      .dashboard {
-        width: 90vw !important;
-        max-width: 90vw !important;
-        padding: 4px 1vw 4px 1vw !important;
-        border-radius: 8px !important;
-        margin: 4px auto 0 auto !important;
-        box-shadow: 0 1px 4px 0 #b0c4de33 !important;
-      }
-      .dashboard-row {
-        flex-direction: column;
-        gap: 8px;
-      }
-      .dashboard-btn {
-        font-size: 1em;
-        padding: 10px 12px;
-        margin: 6px 0;
-      }
-      .dashboard-level, .dashboard-points, .dashboard-highscore {
-        padding: 8px 12px;
-        font-size: 1em;
-        margin: 6px 0;
-      }
-      #main-menu {
-        padding: 32px 0;
-        font-size: 1.15rem;
-      }
-      #how-to-play-box, #important-rules-box {
-        padding: 12px 8px 10px 8px;
-        font-size: 1em;
-        border-radius: 12px;
-        box-shadow: 0 2px 8px #b0c4de22;
-      }
-      .grid {
-        grid-template-columns: repeat(8, minmax(24px, 1fr));
-        grid-template-rows: repeat(8, minmax(24px, 1fr));
-        gap: 2px;
-        width: 98vw;
-        padding: 8px;
-        margin: 12px auto;
-      }
-      .cell {
-        width: 24px;
-        height: 24px;
-        font-size: 1em;
-      }
-      .background-sky, .grass, .floor, .grass-middle {
-        width: 100vw;
-        min-width: 0;
-        left: 0;
-      }
-      .sun {
-        width: 60px;
-        height: 60px;
-        top: 20px;
-        right: 20px;
-      }
-      .cloud {
-        width: 40px !important;
-        height: 24px !important;
-      }
-      .popup-modal {
-        min-width: 90vw;
-        padding: 18px 8px 14px 8px;
-        border-radius: 12px;
-        font-size: 1em;
-      }
-      .popup-content {
-        font-size: 1em;
-      }
-      .charity-logo-text {
-        font-size: 1.2rem;
-      }
-      h1 {
-        font-size: 1.5rem !important;
-      }
-      #start-game-btn {
-        font-size: 1.1rem;
-        padding: 10px 24px;
-        border-radius: 8px;
-      }
-      #resume-game-btn {
-        font-size: 1em;
-        padding: 8px 18px;
-        border-radius: 8px;
-      }
-      .dashboard-btns {
-        justify-content: center;
-        align-items: center;
-        margin-top: 18px;
-      }
-      .dashboard-btn-group {
-        display: flex;
-        flex-direction: row;
-        flex-wrap: wrap;
-        gap: 12px;
-        justify-content: center;
-        align-items: center;
-        width: 100%;
-      .mission-default, .mission-hover {
-        font-size: 1em;
-      }
-      .charity-mission-link {
-        font-size: 1em;
-        padding: 6px 8px;
-        border-radius: 10px;
-        box-shadow: 0 2px 8px #b0c4de22;
-      }
-      img[alt="charity: water logo"] {
-        height: 32px !important;
-        margin-bottom: 8px !important;
-      }
-    }
-    }
-    .background-sky {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100vw;
-      height: 100vh;
-      pointer-events: none;
-      z-index: 0;
-    }
-    .sun {
-      position: absolute;
-      top: 60px;
-      right: 120px;
-      width: 120px;
-      height: 120px;
-      background: radial-gradient(circle, #fffbe6 60%, #ffe066 100%);
-      border-radius: 50%;
-      box-shadow: 0 0 80px 40px #ffe06688;
-      z-index: 1;
-    }
-    .grass {
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      width: 100vw;
-      height: 220px;
-      background: linear-gradient(to top, #7ec850 80%, #a8e063 100%);
-      z-index: 1;
-      border-top-left-radius: 60px 30px;
-      border-top-right-radius: 60px 30px;
-    }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(8, 40px);
-      grid-template-rows: repeat(8, 40px);
-      gap: 4px;
-      background: #d0e9f5;
-      border-radius: 8px;
-      margin: 40px auto;
-      width: 352px;
-      padding: 16px;
-      z-index: 2;
-      position: relative;
-    }
-    .cell {
-      width: 40px;
-      height: 40px;
-      background: #e8e4dc;
-      border: 1.5px dashed #aaa59d;
-      border-radius: 4px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.3rem;
-      cursor: pointer;
-      transition: background 0.2s;
-    }
-    .cell.selected {
-      background: #2979a8;
-      color: #fff;
-    }
-    .cell.obstacle {
-      background: #ccc8bf;
-    }
-    .cell-error {
-      background: #e74c3c !important;
-      color: #fff;
-      transition: background 0.2s;
-    }
-    .grass-middle {
-      position: absolute;
-      left: 0;
-      top: 45vh;
-      width: 100vw;
-      height: 60px;
-      pointer-events: none;
-      z-index: 3;
-    }
-  </style>
+  <title>Water Path - A charity: water Awareness Game</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=19">
 </head>
 <body>
-  <div id="main-menu" style="display:flex;flex-direction:column;align-items:center;justify-content:center;position:fixed;top:0;left:0;width:100vw;height:100vh;background:rgba(255,255,255,0.95);z-index:2000;">
-    <div style="display:flex;align-items:center;justify-content:center;margin-bottom:18px;">
-      <!-- <img src="logo.png" alt="charity: water logo" class="blueprint-logo" /> -->
-    </div>
-    <h1 style="font-size:3.5rem;color:#1A1A1A;margin-bottom:28px;">Water Path Game</h1>
-          <div style="text-align:center;font-size:1.25rem;color:#2979a8;font-weight:500;margin-bottom:18px;">Created by Kylie</div>
-        <div style="display:flex;align-items:center;justify-content:center;margin-bottom:18px;">
-          <img src="logo.png" alt="charity: water logo" style="height:36px;background:#FFC907;border-radius:8px;box-shadow:0 2px 8px #FFC90755;padding:6px 12px;display:inline-block;object-fit:contain;" />
-        </div>
-    <div style="display:flex;flex-direction:column;gap:18px;margin-bottom:24px;max-width:700px;">
-      <div id="how-to-play-box" style="background:#fffbe6;border-radius:16px;padding:22px 36px 18px 36px;box-shadow:0 2px 12px #b0c4de33;font-size:1.13rem;color:#1A1A1A;text-align:left;">
-        <div style="font-size:1.25em;font-weight:bold;margin-bottom:10px;text-align:center;color:#1A1A1A;">How to Play</div>
-        <div style="margin-bottom:8px;text-align:center;color:#1A1A1A;font-size:1.08em;max-width:650px;margin-left:auto;margin-right:auto;">
-          <ol style="margin:0 auto;padding-left:32px;text-align:left;max-width:520px;">
-            <li>Draw a path from the <b>well</b> (💧) to the <b>village</b> (🏠).</li>
-            <li>Click grid cells to build your path.</li>
-            <li>The path must be contiguous (no diagonal moves).</li>
-            <li>Click <b>Submit Path</b> to check your solution.</li>
-          </ol>
-        </div>
-      </div>
-      <div id="important-rules-box" style="background:#fffbe6;border-radius:16px;padding:22px 36px 18px 36px;box-shadow:0 2px 12px #b0c4de33;font-size:1.13rem;color:#1A1A1A;text-align:left;">
-        <div style="font-size:1.13em;font-weight:bold;margin-bottom:8px;text-align:center;color:#1A1A1A;">Important Rules</div>
-        <div style="display:flex;flex-direction:column;align-items:center;margin-bottom:0;color:#1A1A1A;">
-          <div style="display:flex;align-items:center;margin-bottom:10px;gap:10px;">
-            <span style="font-size:1.3em;">🌿🦒</span>
-            <span>Avoid <b>obstacles</b> (highlighted cells)</span>
-          </div>
-          <div style="display:flex;align-items:center;margin-bottom:10px;gap:10px;">
-            <span style="font-size:1.3em;">❤️</span>
-            <span>You have <b>3 lives</b>. Resetting costs 1 life</span>
-          </div>
-          <div style="display:flex;align-items:center;margin-bottom:10px;gap:10px;">
-            <span style="font-size:1.3em;">💧➖</span>
-            <span>Use less water for more points</span>
-          </div>
-          <div style="display:flex;align-items:center;margin-bottom:0;gap:10px;">
-            <span style="font-size:1.3em;">🌍</span>
-            <span>Advance levels and learn about countries!</span>
-          </div>
-        </div>
+  <!-- Skip to main game content -->
+  <a href="#game-skip-target" class="skip-link">Skip to game</a>
+  <span id="game-skip-target" tabindex="-1"></span>
+
+  <!-- Main Menu -->
+  <div id="main-menu">
+    <!-- Hero Banner -->
+    <div class="charity-banner">
+      <img src="logo.png" alt="charity: water logo - building wells and providing clean, safe drinking water around the world" class="banner-logo" />
+      <div class="banner-text">
+        <h2 class="banner-title">A charity: water Awareness Game</h2>
+        <p class="banner-tagline">696 million people lack basic access to clean water.<br>Every level you complete learns about a community in need.</p>
+        <a href="https://www.charitywater.org/" target="_blank" rel="noopener" class="banner-cta">Visit charitywater.org →</a>
       </div>
     </div>
-    <button id="start-game-btn" style="padding:16px 48px;font-size:1.3rem;background:#27ae60;color:#fff;border:none;border-radius:12px;box-shadow:0 2px 12px #b0c4de33;margin-bottom:18px;cursor:pointer;">Start Game</button>
-    <div id="resume-info" style="display:none;margin-bottom:18px;font-size:1.1rem;color:#2979a8;"></div>
-    <button id="resume-game-btn" style="display:none;padding:12px 36px;font-size:1.1rem;background:#2979a8;color:#fff;border:none;border-radius:10px;box-shadow:0 2px 8px #b0c4de33;cursor:pointer;">Resume Game</button>
+
+    <p class="menu-byline">Created by Kylie</p>
+
+    <div class="menu-boxes">
+      <div id="how-to-play-box">
+        <div class="box-title">How to Play</div>
+        <ol>
+          <li>Draw a path from the <b>well</b> (💧) to the <b>village</b> (🏠).</li>
+          <li>Click grid cells to build your path.</li>
+          <li>The path must be contiguous (no diagonal moves).</li>
+          <li>Click <b>Submit Path</b> to check your solution.</li>
+        </ol>
+      </div>
+
+      <div id="important-rules-box">
+        <div class="box-title">Important Rules</div>
+        <div class="rule-row"><span>🌿🦒</span><span>Avoid <b>obstacles</b> (highlighted cells)</span></div>
+        <div class="rule-row"><span>❤️</span><span>You have <b>3 lives</b>. Resetting costs 1 life</span></div>
+        <div class="rule-row"><span>💧➖</span><span>Use less water for more points</span></div>
+        <div class="rule-row"><span>🌍</span><span>Advance levels and learn about countries!</span></div>
+      </div>
+    </div>
+
+    <button id="start-game-btn" class="cta-btn" aria-describedby="start-btn-desc">Start Game</button>
+    <span id="start-btn-desc" class="sr-only">Begin a new game from level 1</span>
+    <div id="resume-info"></div>
+    <button id="resume-game-btn" class="cta-btn-secondary" aria-describedby="resume-btn-desc">Resume Game</button>
+    <span id="resume-btn-desc" class="sr-only">Continue from your saved progress</span>
+
+    <!-- Footer -->
+    <div class="menu-footer">
+      <p class="footer-text">100% of donations fund clean water projects around the world</p>
+      <a href="https://www.charitywater.org/donate" target="_blank" rel="noopener" class="donate-btn">Donate to charity: water →</a>
+    </div>
   </div>
+
+  <!-- Sky Background -->
   <div class="background-sky">
     <div class="sun"></div>
-    <div class="cloud speed1" style="top: 40px; left: 0; animation-delay: 0s;"></div>
-    <div class="cloud speed2" style="top: 110px; left: 0; width: 80px; height: 40px; animation-delay: 8s;"></div>
-    <div class="cloud speed3" style="top: 70px; left: 0; width: 70px; height: 38px; animation-delay: 16s;"></div>
-    <div class="cloud speed4" style="top: 160px; left: 0; width: 90px; height: 45px; animation-delay: 24s;"></div>
-    <div class="cloud speed5" style="top: 30px; left: 0; width: 60px; height: 36px; animation-delay: 32s;"></div>
-    <div class="cloud speed6" style="top: 190px; left: 0; width: 70px; height: 38px; animation-delay: 40s;"></div>
-    <div class="grass"></div>
-    <div class="floor"></div>
-    <div class="grass-middle" id="grass-middle"></div>
+    <div class="cloud speed1" aria-hidden="true"></div>
+    <div class="cloud speed2" aria-hidden="true"></div>
+    <div class="cloud speed3" aria-hidden="true"></div>
+    <div class="cloud speed4" aria-hidden="true"></div>
+    <div class="cloud speed5" aria-hidden="true"></div>
+    <div class="cloud speed6" aria-hidden="true"></div>
+    <div class="grass" aria-hidden="true"></div>
+    <div class="floor" aria-hidden="true"></div>
+    <div class="grass-middle" id="grass-middle" aria-hidden="true"></div>
   </div>
 
-    <div style="display:flex;align-items:center;gap:10px;justify-content:center;margin:32px 0 32px 0;">
-    <!-- <img src="logo.png" alt="charity: water logo" class="blueprint-logo" /> -->
-    </div>
-  <div class="grid" id="test-grid"></div>
-  <a href="https://www.charitywater.org/about" target="_blank" rel="noopener" class="charity-mission-link" style="font-size:1.13rem;color:#003366;text-align:center;margin:9px 0 9px 0;max-width:100vw;min-width:0;margin-left:auto;margin-right:auto;background:#fff;padding:8px 12px;border-radius:16px;box-shadow:0 2px 12px #b0c4de33;position:relative;z-index:10;white-space:nowrap;overflow-x:auto;text-decoration:none;display:block;">
-    <img src="logo.png" alt="charity: water logo" style="height:60px;background:#FFC907;border-radius:12px;box-shadow:0 4px 16px #FFC90755;padding:12px 24px;display:block;margin:0 auto;object-fit:contain;" />
-  </a>
+  <!-- Game Area -->
+  <div class="game-area">
+    <!-- logo lives in the dashboard - no duplicate branding text here -->
+  </div>
 
-  <div class="dashboard">
-    <div class="dashboard-row">
-      <div id="lives-display" class="dashboard-lives">💧💧💧</div>
-      <div id="water-info" class="dashboard-water">Water Used: 0 / 25</div>
+  <!-- Grid - role=grid, aria-label, aria-describedby -->
+  <div
+    class="grid"
+    id="grid"
+    role="grid"
+    aria-label="Water Path game grid"
+    aria-describedby="grid-desc"
+    tabindex="0"
+  ></div>
+  <span id="grid-desc" class="sr-only">
+    Use arrow keys to move between cells. Press Space or Enter to select or deselect a cell.
+    Draw a path from the well (💧) to the village (🏠) avoiding obstacle cells.
+  </span>
+
+  <!-- Dashboard - aria-live regions for real-time updates -->
+  <div class="dashboard" aria-label="Game status and controls">
+    <div class="dashboard-logo-row">
+      <img src="logo.png" alt="charity: water logo" class="dashboard-logo" />
+      <span class="dashboard-tagline">A charity: water awareness game</span>
     </div>
-    <div class="dashboard-row">
-      <div id="level-display" class="dashboard-level">Level: 1</div>
-      <div id="points-display" class="dashboard-points">Points This Level: 0</div>
-      <div id="high-score" class="dashboard-highscore">Total Points: 0</div>
-    </div>
-    <div class="dashboard-row dashboard-btns">
-      <div class="dashboard-btn-group">
-        <button id="submit-btn" class="dashboard-btn submit">Submit Path</button>
-        <button id="reset-btn" class="dashboard-btn reset">Reset Path <span class="lives-hint">(-1 life)</span></button>
-        <button id="next-btn" class="dashboard-btn next" style="display:none;">Next Level</button>
-        <button id="main-menu-btn" class="dashboard-btn" style="background:#fffbe6;color:#2979a8;border:1.5px solid #2979a8;">Main Menu</button>
-        <a href="game-blueprint.html" target="_blank" class="dashboard-btn" style="background:#FFC907;color:#1A1A1A;font-weight:600;display:inline-flex;align-items:center;gap:8px;border:1.5px solid #FFC907;text-decoration:none;padding:10px 22px;">
-          LOGIC <span style="font-size:1em;">💧</span>
-        </a>
+    <div class="stats-row">
+      <!-- aria-live: announces life changes immediately -->
+      <div id="lives" class="dashboard-lives" aria-live="polite" aria-atomic="true" aria-label="Lives remaining">
+        💧💧💧
+      </div>
+      <!-- aria-live: announces water count changes -->
+      <div id="water" class="dashboard-water" aria-live="polite" aria-atomic="true" aria-label="Water collected">
+        💧 0 / 15
       </div>
     </div>
-    <div id="popup-overlay" class="popup-overlay" style="display:none;"></div>
-    <div id="popup-modal" class="popup-modal" style="display:none;">
-      <div id="popup-content" class="popup-content"></div>
-      <button id="popup-next-btn" class="dashboard-btn next" style="display:none;margin-top:18px;">Next Level</button>
+    <div class="dashboard-row">
+      <!-- aria-live: announces level changes -->
+      <div id="level" class="dashboard-level" aria-live="polite" aria-atomic="true" aria-label="Current level">
+        Lvl 1
+      </div>
+      <!-- aria-live: announces points changes -->
+      <div id="points" class="dashboard-points" aria-live="polite" aria-atomic="true" aria-label="Points scored">
+        0 pts
+      </div>
+      <!-- aria-live: announces high score changes -->
+      <div id="highscore" class="dashboard-highscore" aria-live="polite" aria-atomic="true" aria-label="High score">
+        Best: 0
+      </div>
     </div>
-    <!-- Game Over Popup -->
-    <div id="gameover-modal" class="popup-modal" style="display:none;z-index:1200;">
-      <div class="popup-content" style="color:#e74c3c;font-size:2em;margin-bottom:12px;">Game Over</div>
-      <div id="gameover-score" style="font-size:1.2em;margin-bottom:18px;">All lives lost!<br>Your journey ends here.<br></div>
-      <button id="gameover-continue-btn" class="dashboard-btn next" style="background:#2979a8;color:#fff;margin-top:18px;">Continue</button>
+
+    <!-- Game buttons with aria-describedby -->
+    <div class="dashboard-row dashboard-btns">
+      <div class="dashboard-btn-group" role="group" aria-label="Game actions">
+        <button id="submit-btn" class="dashboard-btn submit" aria-describedby="submit-btn-desc">Submit Path</button>
+        <span id="submit-btn-desc" class="sr-only">Check if your drawn path reaches the village. Costs nothing if correct.</span>
+
+        <button id="reset-btn" class="dashboard-btn reset" aria-describedby="reset-btn-desc">Reset Path <span class="lives-hint">(-1 life)</span></button>
+        <span id="reset-btn-desc" class="sr-only">Clear your drawn path. This costs one life.</span>
+
+        <button id="next-btn" class="dashboard-btn next" style="display:none;" aria-describedby="next-btn-desc">Next Level</button>
+        <span id="next-btn-desc" class="sr-only">Advance to the next level.</span>
+
+        <button id="main-menu-btn" class="dashboard-btn menu-btn" aria-describedby="menu-btn-desc">Main Menu</button>
+        <span id="menu-btn-desc" class="sr-only">Return to the main menu. Your progress is saved.</span>
+
+        <a href="game-blueprint.html" target="_blank" class="dashboard-btn logic-btn" aria-describedby="logic-btn-desc">LOGIC</a>
+        <span id="logic-btn-desc" class="sr-only">Open the game logic blueprint in a new tab.</span>
+
+        <button id="sound-toggle-btn" class="dashboard-btn" onclick="toggleSound()" aria-label="Toggle sound on or off">🔊 Sound</button>
+      </div>
     </div>
-    <style>
-      .popup-overlay {
-        position: fixed;
-        top: 0; left: 0; width: 100vw; height: 100vh;
-        background: rgba(30, 60, 80, 0.25);
-        z-index: 1000;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        transition: opacity 0.2s;
-      }
-      .popup-modal {
-        position: fixed;
-        top: 50%; left: 50%; transform: translate(-50%, -50%);
-        background: linear-gradient(120deg, #e0f7e9 60%, #d0f0c0 100%);
-        border-radius: 24px;
-        box-shadow: 0 8px 40px 0 #27ae6040;
-        padding: 36px 36px 28px 36px;
-        min-width: 320px;
-        max-width: 90vw;
-        z-index: 1100;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        text-align: center;
-        font-size: 1.25rem;
-        color: #2979a8;
-        font-weight: bold;
-        animation: popupIn 0.25s cubic-bezier(.4,2,.6,1) 1;
-      }
-      @keyframes popupIn {
-        0% { transform: translate(-50%, -60%) scale(0.9); opacity: 0; }
-        100% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
-      }
-      .popup-content {
-        margin-bottom: 18px;
-        font-size: 1.18em;
-        color: #27ae60;
-      }
-      .popup-modal .dashboard-btn.next {
-        display: block;
-        margin: 0 auto;
-      }
-    </style>
+
+    <!-- Cheat / Dev buttons -->
+    <div class="dashboard-row dashboard-btns cheat-row" role="group" aria-label="Developer test tools">
+      <div class="dashboard-btn-group">
+        <span class="cheat-label" aria-hidden="true">DEV TOOLS</span>
+        <button id="cheat-level-btn" class="dashboard-btn cheat-btn" aria-describedby="cheat-level-desc">+1 Level</button>
+        <span id="cheat-level-desc" class="sr-only">Increase level by 1. For testing only.</span>
+
+        <button id="cheat-life-btn" class="dashboard-btn cheat-btn" aria-describedby="cheat-life-desc">-1 Life</button>
+        <span id="cheat-life-desc" class="sr-only">Decrease lives by 1. For testing only.</span>
+
+        <button id="cheat-addlife-btn" class="dashboard-btn cheat-btn" aria-describedby="cheat-addlife-desc">+1 Life</button>
+        <span id="cheat-addlife-desc" class="sr-only">Increase lives by 1. For testing only.</span>
+
+        <button id="cheat-clear-btn" class="dashboard-btn cheat-btn" aria-describedby="cheat-clear-desc">Clear Save</button>
+        <span id="cheat-clear-desc" class="sr-only">Delete all saved game data. For testing only.</span>
+      </div>
+    </div>
   </div>
-    <style>
-      .dashboard {
-        margin: 32px auto 0 auto;
-        padding: 24px 48px 18px 48px;
-        background: linear-gradient(120deg, #e0eafc 60%, #cfdef3 100%);
-        border-radius: 24px 24px 36px 36px;
-        box-shadow: 0 6px 32px 0 #b0c4de55;
-        width: 820px;
-        max-width: 98vw;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        position: relative;
-        z-index: 10;
-        border-top: 6px solid #7ec850;
-      }
-      .dashboard-row {
-        display: flex;
-        flex-direction: row;
-        justify-content: center;
-        align-items: center;
-        gap: 18px;
-        margin-bottom: 12px;
-        width: 100%;
-      }
-      .dashboard-lives {
-          display: flex;
-          justify-content: center;
-          align-items: center;
-          width: 100%;
-          text-align: center;
-            .dashboard-lives {
-              justify-content: center;
-              align-items: center;
-              width: 100%;
-              text-align: center;
-              font-size: 1.3em;
-            }
-        font-size: 1.7rem;
-        color: #2979a8;
-        font-weight: bold;
-        letter-spacing: 2px;
-        flex: 2;
-        text-align: left;
-        min-width: 180px;
-      }
-      .dashboard-water {
-        font-size: 1.2rem;
-        color: #1a1a2e;
-        font-weight: bold;
-        flex: 2;
-        text-align: right;
-        min-width: 180px;
-      }
-      .dashboard-btns {
-        justify-content: center;
-        gap: 32px;
-        margin-bottom: 0;
-      }
-      .dashboard-btns {
-        justify-content: center;
-        align-items: center;
-      }
-      .dashboard-btn-group {
-        flex-direction: column;
-        gap: 3px;
-        align-items: center;
-        width: 100%;
-      }
-      }
-      .dashboard-btn.submit {
-        background: #2979a8;
-        color: #fff;
-      }
-      .dashboard-btn.reset {
-        background: #e74c3c;
-        color: #fff;
-      }
-      .dashboard-btn.next {
-        background: #27ae60;
-        color: #fff;
-      }
-      .dashboard-btn:active {
-        filter: brightness(0.95);
-      }
-      .lives-hint {
-        font-size: 0.95em;
-        color: #fffbe6;
-        margin-left: 2px;
-      }
-      .dashboard-msg {
-        width: 100%;
-        text-align: center;
-        margin-top: 18px;
-        font-size: 1.2rem;
-        color: #27ae60;
-        font-weight: bold;
-        min-height: 1.5em;
-      }
-    </style>
-  <script>
-        // Render layered grass blades in the middle
-        const middleContainer = document.getElementById('grass-middle');
-        if (middleContainer) {
-          const layers = 4;
-          const bladesPerLayer = 120;
-          for (let layer = 0; layer < layers; layer++) {
-            for (let i = 0; i < bladesPerLayer; i++) {
-              const blade = document.createElement('div');
-              blade.className = 'blade';
-              const left = Math.random() * 100;
-              const height = 48 + Math.random() * 48 + layer * 8;
-              const rotate = -15 + Math.random() * 30;
-              const bottom = layer * 12 + Math.random() * 6;
-              blade.style.left = left + 'vw';
-              blade.style.height = height + 'px';
-              blade.style.transform = `rotate(${rotate}deg)`;
-              blade.style.opacity = 0.7 + Math.random() * 0.3;
-              blade.style.bottom = bottom + 'px';
-              blade.style.zIndex = layer + 3;
-              middleContainer.appendChild(blade);
-            }
-          }
-        }
 
-        // --- GAME LOGIC REWRITE ---
+  <!-- Popup Overlay -->
+  <div id="popup-overlay" class="popup-overlay" aria-hidden="true"></div>
 
-        // --- Main Menu and State Persistence ---
-        const gridSize = 8;
-        const grid = document.getElementById('test-grid');
-        const submitBtn = document.getElementById('submit-btn');
-        const nextBtn = document.getElementById('next-btn');
-        const popupNextBtn = document.getElementById('popup-next-btn');
-        const popupOverlay = document.getElementById('popup-overlay');
-        const popupModal = document.getElementById('popup-modal');
-        const popupContent = document.getElementById('popup-content');
-        const livesDisplay = document.getElementById('lives-display');
-        const waterInfo = document.getElementById('water-info');
-        const levelDisplay = document.getElementById('level-display');
-        const pointsDisplay = document.getElementById('points-display');
-        const highScoreDisplay = document.getElementById('high-score');
-        const mainMenu = document.getElementById('main-menu');
-        const startGameBtn = document.getElementById('start-game-btn');
-        const resumeGameBtn = document.getElementById('resume-game-btn');
-        const resumeInfo = document.getElementById('resume-info');
-        const mainMenuBtn = document.getElementById('main-menu-btn');
-        const obstacleCount = 16; // Increase obstacles for more challenge
-        const maxWater = 25;
-        const villageEmoji = '🏠'; // Consistent house emoji
+  <!-- Success Popup -->
+  <div id="popup-modal" class="popup-modal" role="dialog" aria-modal="true" aria-labelledby="popup-title" aria-describedby="popup-body">
+    <img src="logo.png" alt="charity: water logo" class="popup-logo" />
+    <div id="popup-content" class="popup-content">
+      <span id="popup-title" class="sr-only">Level Complete!</span>
+      <span id="popup-body" class="sr-only">You successfully guided water to the village.</span>
+    </div>
+    <p class="popup-mission">charity: water - 100% of donations fund clean water projects</p>
+    <a href="https://www.charitywater.org/" target="_blank" rel="noopener" class="popup-donate">Donate at charitywater.org →</a>
+    <button id="popup-next-btn" class="dashboard-btn next" style="display:none;" aria-describedby="popup-next-desc">Next Level</button>
+    <span id="popup-next-desc" class="sr-only">Continue to the next level.</span>
+  </div>
 
-        // Landscape emoji sets for each level
-        // Country names and landscape emojis for each level
-        const levelCountries = [
-          { name: 'Ethiopia', emojis: ['🦒','🌿'], fact: 'The giraffe (🦒) is native to Ethiopia, and the enset plant (🌿), also called false banana, is a staple crop in Ethiopian cuisine.' },
-          { name: 'Brazil', emojis: ['🌴','🐒'], fact: 'Palm trees (🌴) are common in Brazil’s tropics, and monkeys (🐒) are iconic animals of the Amazon rainforest.' },
-          { name: 'USA', emojis: ['🌾','🦬'], fact: 'Wheat (🌾) is a major crop in the US, and the American bison (🦬) once roamed the Great Plains in huge herds.' },
-          { name: 'Japan', emojis: ['🗻','🦌'], fact: 'Mount Fuji (🗻) is Japan’s most famous mountain, and deer (🦌) are revered in Japanese culture, especially in Nara.' },
-          { name: 'Canada', emojis: ['🌲','🦫'], fact: 'Pine trees (🌲) cover much of Canada’s forests, and the beaver (🦫) is a national symbol.' },
-          { name: 'Australia', emojis: ['🌼','🦘'], fact: 'The golden wattle (🌼) is Australia’s national flower, and the kangaroo (🦘) is its most famous animal.' },
-          { name: 'Nepal', emojis: ['🏔️','🐐'], fact: 'Nepal is home to the Himalayas (🏔️), and mountain goats (🐐) are adapted to its high altitudes.' },
-          { name: 'Finland', emojis: ['🌲','🦌'], fact: 'Spruce trees (🌲) are common in Finland’s forests, and reindeer (🦌) are herded by the indigenous Sámi people.' },
-          { name: 'Netherlands', emojis: ['🌷','🦢'], fact: 'The tulip (🌷) is a symbol of the Netherlands, and swans (🦢) are often seen in its canals.' },
-          { name: 'India', emojis: ['🐅','🌳'], fact: 'The Bengal tiger (🐅) is India’s national animal, and the banyan tree (🌳) is the national tree.' },
-        ];
+  <!-- Game Over Modal -->
+  <div id="gameover-modal" class="popup-modal gameover" role="dialog" aria-modal="true" aria-labelledby="gameover-title" aria-describedby="gameover-body">
+    <img src="logo.png" alt="charity: water logo" class="popup-logo" />
+    <div class="gameover-title" id="gameover-title">Game Over</div>
+    <div id="gameover-score">All lives lost!<br>Your journey ends here.<br></div>
+    <p class="popup-mission">charity: water - 100% of donations fund clean water projects</p>
+    <a href="https://www.charitywater.org/" target="_blank" rel="noopener" class="popup-donate">Donate at charitywater.org →</a>
+    <button id="gameover-continue-btn" class="dashboard-btn next">Continue</button>
+  </div>
 
-        // Confusing obstacle emojis for each level
-        const obstacleConfuseEmojis = [
-          ['🦎','🦉','🦅','🦆','🦀'], // 1. Desert
-          ['🐻','🦊','🦇','🦋','🦄'], // 2. Forest
-          ['🐑','🐓','🐇','🐿️','🦔'], // 3. Grassland
-          ['🔥','🦀','🦑','🦐','🦞'], // 4. Volcano
-          ['⛄','🦭','🦦','🦈','🐋'], // 5. Snow
-          ['🐠','🐬','🦑','🦐','🦞'], // 6. Island
-          ['🦅','🦆','🦉','🦇','🦄'], // 7. Mountain
-          ['🦊','🦉','🦇','🦄','🦅'], // 8. Camping
-          ['🦋','🐞','🐜','🦗','🕷️'], // 9. Urban Park
-          ['👾','🤖','🛸','🚀','🦄'], // 10. Space
-        ];
-
-        // Persistent state
-        function saveGameState() {
-          localStorage.setItem('waterpath_state', JSON.stringify({
-            level, lives, totalPoints, pointsThisLevel
-          }));
-        }
-        function loadGameState() {
-          const s = localStorage.getItem('waterpath_state');
-          if (!s) return null;
-          try {
-            return JSON.parse(s);
-          } catch { return null; }
-        }
-        function clearGameState() {
-          localStorage.removeItem('waterpath_state');
-        }
-
-        // Game state
-        let level = 1;
-        let lives = 3;
-        let path = [];
-        let totalPoints = 0;
-        let pointsThisLevel = 0;
-        let obstacles = new Set();
-
-        // Main menu logic
-        function showMainMenu() {
-          mainMenu.style.display = 'flex';
-          document.body.style.overflow = 'hidden';
-          // Check for saved state
-          const state = loadGameState();
-          if (state) {
-            resumeInfo.style.display = 'block';
-            resumeInfo.textContent = `Resume: Level ${state.level}, Total Points: ${state.totalPoints}`;
-            resumeGameBtn.style.display = 'inline-block';
-          } else {
-            resumeInfo.style.display = 'none';
-            resumeGameBtn.style.display = 'none';
-          }
-        }
-        function hideMainMenu() {
-          mainMenu.style.display = 'none';
-          document.body.style.overflow = '';
-        }
-        startGameBtn.onclick = function() {
-          clearGameState();
-          level = 1;
-          lives = 3;
-          totalPoints = 0;
-          pointsThisLevel = 0;
-          path = [];
-          renderGrid();
-          updateUI();
-          hideMainMenu();
-        };
-        resumeGameBtn.onclick = function() {
-          const state = loadGameState();
-          if (state) {
-            level = state.level;
-            lives = state.lives;
-            totalPoints = state.totalPoints;
-            pointsThisLevel = state.pointsThisLevel;
-            path = [];
-            renderGrid();
-            updateUI();
-            hideMainMenu();
-          }
-        };
-        mainMenuBtn.onclick = function() {
-          saveGameState();
-          showMainMenu();
-        };
-        // Show menu on load
-        window.addEventListener('DOMContentLoaded', showMainMenu);
-
-        function updateUI() {
-          livesDisplay.textContent = '💧'.repeat(lives);
-          waterInfo.textContent = `Water Used: ${path.length} / ${maxWater}`;
-          const countryInfo = levelCountries[(level-1) % levelCountries.length];
-          levelDisplay.textContent = `Level ${level}: ${countryInfo.name}`;
-          pointsDisplay.textContent = `Points This Level: ${pointsThisLevel}`;
-          highScoreDisplay.textContent = `Total Points: ${totalPoints}`;
-        }
-
-        function renderGrid() {
-          grid.innerHTML = '';
-          // Helper to check for valid path using BFS
-          function hasValidPath(obstaclesSet) {
-            const queue = [[0, 0]];
-            const visited = Array.from({length: gridSize}, () => Array(gridSize).fill(false));
-            visited[0][0] = true;
-            while (queue.length) {
-              const [r, c] = queue.shift();
-              if (r === gridSize-1 && c === gridSize-1) return true;
-              for (const [dr, dc] of [[-1,0],[1,0],[0,-1],[0,1]]) {
-                const nr = r + dr, nc = c + dc;
-                if (nr >= 0 && nr < gridSize && nc >= 0 && nc < gridSize && !visited[nr][nc] && !obstaclesSet.has(`${nr},${nc}`)) {
-                  visited[nr][nc] = true;
-                  queue.push([nr, nc]);
-                }
-              }
-            }
-            return false;
-          }
-
-          // Generate obstacles until a valid path exists
-          let attempts = 0;
-          do {
-            obstacles = new Set();
-            function isReservedArea(r, c) {
-              if (r >= 0 && r <= 2 && c >= 0 && c <= 2) return true;
-              if (r >= gridSize-2 && c >= gridSize-2) return true;
-              return false;
-            }
-            while (obstacles.size < obstacleCount) {
-              const r = Math.floor(Math.random() * gridSize);
-              const c = Math.floor(Math.random() * gridSize);
-              if ((r === 0 && c === 0) || (r === gridSize-1 && c === gridSize-1) || isReservedArea(r, c)) continue;
-              // Prevent dead ends
-              const neighbors = [
-                [r-1, c], [r+1, c], [r, c-1], [r, c+1]
-              ].filter(([nr, nc]) => nr >= 0 && nr < gridSize && nc >= 0 && nc < gridSize && !isReservedArea(nr, nc) && !(nr === 0 && nc === 0) && !(nr === gridSize-1 && nc === gridSize-1));
-              let surrounded = true;
-              for (const [nr, nc] of neighbors) {
-                if (!obstacles.has(`${nr},${nc}`)) {
-                  surrounded = false;
-                  break;
-                }
-              }
-              if (surrounded) continue;
-              obstacles.add(`${r},${c}`);
-            }
-            attempts++;
-            // Safety: avoid infinite loop
-            if (attempts > 100) break;
-          } while (!hasValidPath(obstacles));
-          // Pick landscape emoji set and country name for current level
-          const countryInfo = levelCountries[(level-1) % levelCountries.length];
-          const landscapeSet = countryInfo.emojis;
-          for (let r = 0; r < gridSize; r++) {
-            for (let c = 0; c < gridSize; c++) {
-              const cell = document.createElement('div');
-              cell.className = 'cell';
-              cell.dataset.row = r;
-              cell.dataset.col = c;
-              if (r === 0 && c === 0) {
-                cell.classList.add('well');
-                cell.textContent = '💧';
-              } else if (r === gridSize-1 && c === gridSize-1) {
-                cell.classList.add('village');
-                cell.textContent = villageEmoji;
-              } else if (obstacles.has(`${r},${c}`)) {
-                cell.classList.add('obstacle');
-                cell.classList.add('obstacle-highlight');
-                // Only use plant or animal for obstacles
-                cell.textContent = landscapeSet[Math.floor(Math.random() * landscapeSet.length)];
-              } else {
-                // About half of the cells are blank
-                cell.textContent = Math.random() < 0.5 ? '' : landscapeSet[Math.floor(Math.random() * landscapeSet.length)];
-              }
-              grid.appendChild(cell);
-            }
-          }
-          // Add highlight style for obstacles (smaller yellow ring)
-          const style = document.createElement('style');
-          style.textContent = `.obstacle-highlight { background: #fffbe6; border: 2px solid #ffe066; box-shadow: 0 0 4px 1px #ffe06655; }`;
-          document.head.appendChild(style);
-        }
-
-        function resetPath() {
-          path = [];
-          document.querySelectorAll('.cell.selected').forEach(cell => {
-            cell.classList.remove('selected');
-            if (!cell.classList.contains('well') && !cell.classList.contains('village')) cell.textContent = '';
-          });
-          updateUI();
-        }
-
-        function showPopup(msg, showNext = false) {
-          popupContent.innerHTML = msg.replace(/\n/g, '<br>');
-          popupOverlay.style.display = 'flex';
-          popupModal.style.display = 'flex';
-          popupNextBtn.style.display = showNext ? 'block' : 'none';
-        }
-        function hidePopup() {
-          popupOverlay.style.display = 'none';
-          popupModal.style.display = 'none';
-        }
-        popupOverlay.onclick = hidePopup;
-        popupNextBtn.onclick = function() {
-          hidePopup();
-          level++;
-          pointsThisLevel = 0;
-          path = [];
-          lives = 3;
-          renderGrid();
-          updateUI();
-          saveGameState();
-        };
-
-        // Cell selection logic
-        grid.addEventListener('click', function(e) {
-          const cell = e.target.closest('.cell');
-          if (!cell) return;
-          const r = Number(cell.dataset.row);
-          const c = Number(cell.dataset.col);
-          if (cell.classList.contains('obstacle') || cell.classList.contains('selected')) {
-            cell.classList.add('cell-error');
-            setTimeout(() => cell.classList.remove('cell-error'), 600);
-            return;
-          }
-          if (path.length === 0) {
-            if (!cell.classList.contains('well')) {
-              cell.classList.add('cell-error');
-              setTimeout(() => cell.classList.remove('cell-error'), 600);
-              return;
-            }
-          } else {
-            const [pr, pc] = path[path.length-1];
-            if (!(Math.abs(pr - r) + Math.abs(pc - c) === 1)) {
-              cell.classList.add('cell-error');
-              setTimeout(() => cell.classList.remove('cell-error'), 600);
-              return;
-            }
-          }
-          path.push([r, c]);
-          cell.classList.add('selected');
-          updateUI();
-        });
-
-        // Reset button logic
-        document.getElementById('reset-btn').addEventListener('click', function() {
-          if (lives > 0) {
-            lives--;
-            resetPath();
-            if (lives === 0) {
-              showGameOver();
-            }
-          }
-        });
-        // --- Game Over Modal Logic ---
-        const gameoverModal = document.getElementById('gameover-modal');
-        const gameoverContinueBtn = document.getElementById('gameover-continue-btn');
-
-        function showGameOver() {
-          // Hide other popups
-          popupOverlay.style.display = 'flex';
-          gameoverModal.style.display = 'flex';
-          popupModal.style.display = 'none';
-          // Show high score
-          document.getElementById('gameover-score').innerHTML = `All lives lost!<br>Your journey ends here.<br><br><span style='color:#2979a8;font-size:1.15em;'>High Score: ${totalPoints}</span>`;
-        }
-        function hideGameOver() {
-          gameoverModal.style.display = 'none';
-          popupOverlay.style.display = 'none';
-        }
-        gameoverContinueBtn.onclick = function() {
-          hideGameOver();
-          // Restart game (like main menu start)
-          level = 1;
-          lives = 3;
-          totalPoints = 0;
-          pointsThisLevel = 0;
-          path = [];
-          renderGrid();
-          updateUI();
-          saveGameState();
-        };
-
-        // Submit button logic
-        submitBtn.addEventListener('click', function() {
-          if (path.length === 0) {
-            showPopup('Draw a path before submitting!');
-            return;
-          }
-          if (!(path[0][0] === 0 && path[0][1] === 0)) {
-            showPopup('Path must start at the well!');
-            return;
-          }
-          const last = path[path.length-1];
-          if (!(last[0] === gridSize-1 && last[1] === gridSize-1)) {
-            showPopup('Path must end at the village!');
-            return;
-          }
-          // Check contiguous
-          let valid = true;
-          for (let i = 1; i < path.length; i++) {
-            const [pr, pc] = path[i-1];
-            const [cr, cc] = path[i];
-            const dr = Math.abs(pr - cr);
-            const dc = Math.abs(pc - cc);
-            if (!((dr === 1 && dc === 0) || (dr === 0 && dc === 1))) {
-              valid = false;
-              break;
-            }
-          }
-          if (!valid) {
-            showPopup('Path must be contiguous!');
-            return;
-          }
-          if (path.length > maxWater) {
-            showPopup('Too much water used!');
-            return;
-          }
-          // Success!
-          const waterLeft = maxWater - path.length;
-          pointsThisLevel = waterLeft;
-          totalPoints += pointsThisLevel; // Fix: accumulate points immediately
-          updateUI();
-          saveGameState();
-          const countryInfo = levelCountries[(level-1) % levelCountries.length];
-          showPopup(
-            `<span style="font-size:2em;font-weight:bold;">🎉 Success!</span><br>Path connects well to village.<br>Water Used: ${path.length} / ${maxWater}.<br>Water Left: ${waterLeft}.<br>Points This Level: ${pointsThisLevel}.<br><br><span style='font-size:1.1em;'><b>About this level:</b> ${countryInfo.fact}</span>`,
-            true
-          );
-        });
-
-        // Initial render
-        renderGrid();
-        updateUI();
-    // ...existing code...
-  </script>
+  <script src="game.js?v=19"></script>
 </body>
 </html>
